@@ -1,0 +1,63 @@
+{
+  "parsed_at": "2025-09-15T20:05:37.261112",
+  "total_channels": 3,
+  "channels": [
+    {
+      "name": "SATOSHI SECRET9 367 subscribers",
+      "total_subscribers": 9367,
+      "invite_links": [
+        {
+          "url": "t.me/satoshi_secret9_367_subscribers",
+          "subscribers_count": 9367,
+          "subscribers": [
+            {
+              "username": "test_user",
+              "name": "Test User",
+              "join_date": "2025-09-15T20:04:40.263174"
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "timestamp": "2025-09-15T20:04:39.728603"
+    },
+    {
+      "name": "SATOSHI SECRET9 367 subscribers",
+      "total_subscribers": 9367,
+      "invite_links": [
+        {
+          "url": "t.me/satoshi_secret9_367_subscribers",
+          "subscribers_count": 9367,
+          "subscribers": [
+            {
+              "username": "test_user",
+              "name": "Test User",
+              "join_date": "2025-09-15T20:05:22.030967"
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "timestamp": "2025-09-15T20:05:21.767671"
+    },
+    {
+      "name": "Kirill Volkov | TRADE6 277 subscribers",
+      "total_subscribers": 6277,
+      "invite_links": [
+        {
+          "url": "t.me/kirill_volkov_|_trade6_277_subscribers",
+          "subscribers_count": 6277,
+          "subscribers": [
+            {
+              "username": "test_user",
+              "name": "Test User",
+              "join_date": "2025-09-15T20:05:29.747414"
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "timestamp": "2025-09-15T20:05:29.407324"
+    }
+  ]
+}

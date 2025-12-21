@@ -1,0 +1,137 @@
+{
+  "parsed_at": "2025-09-15T20:45:52.753451",
+  "total_channels": 3,
+  "channels": [
+    {
+      "name": "ALT.KOД [Vladimyr]",
+      "id": 2406221017,
+      "username": "xnndndndjjdd",
+      "total_subscribers": 8,
+      "invite_links": [
+        {
+          "url": "https://t.me/+ht8V6hSlNa1hZGRi",
+          "subscribers_count": 0,
+          "subscribers": []
+        }
+      ],
+      "recent_participants": [
+        {
+          "username": "analytics_top_bot",
+          "name": "Analytics Top Bot",
+          "join_date": ""
+        },
+        {
+          "username": "nonsworks",
+          "name": "Кирилл Сергейчук",
+          "join_date": ""
+        },
+        {
+          "username": "InviteTracerBot",
+          "name": "InviteTracker",
+          "join_date": ""
+        },
+        {
+          "username": "romasto_kriceri",
+          "name": "Крицький Роман",
+          "join_date": ""
+        },
+        {
+          "username": "korsun_bqlck",
+          "name": "Korsun",
+          "join_date": ""
+        },
+        {
+          "username": "grez_yurchik",
+          "name": "Юра",
+          "join_date": ""
+        },
+        {
+          "username": "parker_mg",
+          "name": "J",
+          "join_date": ""
+        },
+        {
+          "username": "Invitetracke",
+          "name": "InviteTracker",
+          "join_date": ""
+        },
+        {
+          "username": "kira_managerr",
+          "name": "Кира",
+          "join_date": ""
+        }
+      ],
+      "admin_rights": "admin (change_info, post_messages, edit_messages, delete_messages, ban_users, invite_users, add_admins, manage_call)",
+      "timestamp": "2025-09-15T20:36:19.110479"
+    },
+    {
+      "name": "TEST_API_FRIEND_ONLY",
+      "id": 2797005982,
+      "username": null,
+      "total_subscribers": 3,
+      "invite_links": [
+        {
+          "url": "https://t.me/+KoOE4Wt7kDs1YjIy",
+          "subscribers_count": 0,
+          "subscribers": []
+        }
+      ],
+      "recent_participants": [
+        {
+          "username": "ghletisia",
+          "name": "Летисия",
+          "join_date": ""
+        },
+        {
+          "username": "romasto_kriceri",
+          "name": "Крицький Роман",
+          "join_date": ""
+        },
+        {
+          "username": "Invitetracke",
+          "name": "InviteTracker",
+          "join_date": ""
+        }
+      ],
+      "admin_rights": "creator",
+      "timestamp": "2025-09-15T20:36:19.687936"
+    },
+    {
+      "name": "Test Analytics",
+      "id": 3069516237,
+      "username": "test_analytics_1232",
+      "total_subscribers": 4,
+      "invite_links": [
+        {
+          "url": "https://t.me/+zIDLQjr09L9mYjA6",
+          "subscribers_count": 0,
+          "subscribers": []
+        }
+      ],
+      "recent_participants": [
+        {
+          "username": "InviteTracerBot",
+          "name": "InviteTracker",
+          "join_date": ""
+        },
+        {
+          "username": "romasto_kriceri",
+          "name": "Крицький Роман",
+          "join_date": ""
+        },
+        {
+          "username": "ghletisia",
+          "name": "Летисия",
+          "join_date": ""
+        },
+        {
+          "username": "Invitetracke",
+          "name": "InviteTracker",
+          "join_date": ""
+        }
+      ],
+      "admin_rights": "admin (change_info, post_messages, edit_messages, delete_messages, ban_users, invite_users, add_admins, manage_call)",
+      "timestamp": "2025-09-15T20:36:20.240495"
+    }
+  ]
+}

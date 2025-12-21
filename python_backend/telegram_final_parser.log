@@ -1,0 +1,12 @@
+2025-09-14 19:23:14,409 - INFO - 📢 Канал: Kirill Volkov | TRADE6 330 subscribers
+2025-09-14 19:23:29,425 - WARNING - ❌ Не вдалося Клік на Edit: Page.wait_for_selector: Timeout 15000ms exceeded.
+Call log:
+  - waiting for locator("#column-right > div > div > div.sidebar-header > div > div.transition-item.active > button") to be visible
+    34 × locator resolved to hidden <button class="btn-icon rp hide">…</button>
+
+2025-09-14 19:23:29,427 - WARNING - ⚠️ Не вдалося знайти кнопку Edit
+2025-09-14 19:23:32,582 - ERROR - Помилка парсингу каналу: ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+

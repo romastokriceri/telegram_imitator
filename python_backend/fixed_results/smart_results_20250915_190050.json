@@ -1,0 +1,20 @@
+{
+  "parsed_at": "2025-09-15T19:00:50.891901",
+  "total_channels": 2,
+  "channels": [
+    {
+      "name": "Помилка",
+      "total_subscribers": 0,
+      "invite_links": [],
+      "error": "Timeout 60000ms exceeded.",
+      "timestamp": "2025-09-15T18:59:56.140258"
+    },
+    {
+      "name": "Помилка",
+      "total_subscribers": 0,
+      "invite_links": [],
+      "error": "Target page, context or browser has been closed",
+      "timestamp": "2025-09-15T19:00:49.435942"
+    }
+  ]
+}

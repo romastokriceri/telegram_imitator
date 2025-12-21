@@ -1,0 +1,66 @@
+{
+  "parsed_at": "2025-10-02T23:03:19.782229",
+  "total_channels": 6,
+  "channels": [
+    {
+      "name": "ALT.KOД [Vladimyr]",
+      "id": 2406221017,
+      "username": "xnndndndjjdd",
+      "total_subscribers": 8,
+      "invite_links": [],
+      "admin_rights": null,
+      "error": "Failed to select channel from chat list",
+      "timestamp": "2025-10-02T23:03:13.991946"
+    },
+    {
+      "name": "ALT.KOД [Vladimyr]",
+      "id": 2406221017,
+      "username": "xnndndndjjdd",
+      "total_subscribers": 8,
+      "invite_links": [],
+      "admin_rights": null,
+      "error": "Failed to select channel from chat list",
+      "timestamp": "2025-10-02T23:03:13.991946"
+    },
+    {
+      "name": "TEST_API_FRIEND_ONLY",
+      "id": 2797005982,
+      "username": null,
+      "total_subscribers": 3,
+      "invite_links": [],
+      "admin_rights": null,
+      "error": "Failed to select channel from chat list",
+      "timestamp": "2025-10-02T23:03:15.086950"
+    },
+    {
+      "name": "TEST_API_FRIEND_ONLY",
+      "id": 2797005982,
+      "username": null,
+      "total_subscribers": 3,
+      "invite_links": [],
+      "admin_rights": null,
+      "error": "Failed to select channel from chat list",
+      "timestamp": "2025-10-02T23:03:15.086950"
+    },
+    {
+      "name": "Test Analytics",
+      "id": 3069516237,
+      "username": "test_analytics_1232",
+      "total_subscribers": 4,
+      "invite_links": [],
+      "admin_rights": null,
+      "error": "Failed to select channel from chat list",
+      "timestamp": "2025-10-02T23:03:15.400132"
+    },
+    {
+      "name": "Test Analytics",
+      "id": 3069516237,
+      "username": "test_analytics_1232",
+      "total_subscribers": 4,
+      "invite_links": [],
+      "admin_rights": null,
+      "error": "Failed to select channel from chat list",
+      "timestamp": "2025-10-02T23:03:15.400132"
+    }
+  ]
+}

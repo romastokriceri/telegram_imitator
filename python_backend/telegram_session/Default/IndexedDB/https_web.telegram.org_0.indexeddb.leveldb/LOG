@@ -1,0 +1,6 @@
+2025/09/30-20:49:15.802 33f4 Reusing MANIFEST D:\Telegram_imitator\python_backend\telegram_session\Default\IndexedDB\https_web.telegram.org_0.indexeddb.leveldb/MANIFEST-000001
+2025/09/30-20:49:15.938 33f4 Recovering log #3
+2025/09/30-20:49:16.844 33f4 Reusing old log D:\Telegram_imitator\python_backend\telegram_session\Default\IndexedDB\https_web.telegram.org_0.indexeddb.leveldb/000003.log 
+2025/09/30-20:49:21.504 2d60 Level-0 table #5: started
+2025/09/30-20:49:21.704 2d60 Level-0 table #5: 1356028 bytes OK
+2025/09/30-20:49:21.730 2d60 Delete type=0 #3

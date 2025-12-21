@@ -1,0 +1,241 @@
+{
+  "selectors": {},
+  "patterns": {
+    "channels": {
+      "by_class": [
+        {
+          "selector": ".row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big.is-muted._Item_5idej_1.active",
+          "count": 175,
+          "sample_text": "На выходных я:23ALT.KOД [Vladimyr]18:50",
+          "attributes": {
+            "href": "#-2406221017",
+            "data-peer-id": "-2406221017",
+            "style": "top: 0px;"
+          },
+          "confidence": "high"
+        },
+        {
+          "selector": ".row-row.row-subtitle-row.dialog-subtitle.has-multiple-badges",
+          "count": 64,
+          "sample_text": "На выходных я:23",
+          "attributes": {},
+          "confidence": "high"
+        },
+        {
+          "selector": ".row-subtitle.no-wrap.dialog-subtitle-flex",
+          "count": 106,
+          "sample_text": "На выходных я:",
+          "attributes": {
+            "dir": "auto"
+          },
+          "confidence": "high"
+        },
+        {
+          "selector": ".dialog-subtitle-span.dialog-subtitle-span-overflow",
+          "count": 10,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "high"
+        },
+        {
+          "selector": ".tgico.dialog-subtitle-ico.dialog-subtitle-ico-forward_filled",
+          "count": 164,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "high"
+        }
+      ],
+      "by_href": [],
+      "by_structure": [
+        {
+          "selector": ".tabs-container",
+          "count": 5,
+          "sample_text": "Container with 5 items",
+          "attributes": {},
+          "confidence": "low"
+        }
+      ],
+      "by_attribute": [
+        {
+          "selector": ".c-ripple",
+          "count": 100,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "high"
+        },
+        {
+          "selector": ".c-ripple",
+          "count": 100,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "high"
+        },
+        {
+          "selector": ".c-ripple",
+          "count": 100,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "high"
+        }
+      ]
+    },
+    "messages": {
+      "by_class": [
+        {
+          "selector": ".sidebar-header.topbar.has-avatar.is-pinned-message-shown",
+          "count": 216,
+          "sample_text": "ALT.KOД [Vladimyr]8 subscribersPinned MessageФракталы в трейдинге — ключ к пониманию структуры рын",
+          "attributes": {},
+          "confidence": "high"
+        },
+        {
+          "selector": ".pinned-message.pinned-container",
+          "count": 216,
+          "sample_text": "Pinned MessageФракталы в трейдинге — ключ к пониманию структуры рынка.\nЭто повторяющиеся ценовые па",
+          "attributes": {},
+          "confidence": "high"
+        },
+        {
+          "selector": ".pinned-container-wrapper.pinned-message-wrapper.rp",
+          "count": 216,
+          "sample_text": "Pinned MessageФракталы в трейдинге — ключ к пониманию структуры рынка.\nЭто повторяющиеся ценовые пат",
+          "attributes": {},
+          "confidence": "high"
+        }
+      ],
+      "by_href": [],
+      "by_structure": [],
+      "by_attribute": [
+        {
+          "selector": ".sidebar-content.transition.zoom-fade.can-have-forum",
+          "count": 125,
+          "sample_text": "All ChatsНа выходных я:23ALT.KOД [Vladimyr]18:50",
+          "attributes": {},
+          "confidence": "medium"
+        },
+        {
+          "selector": ".text-super",
+          "count": 125,
+          "sample_text": "All Chats",
+          "attributes": {},
+          "confidence": "medium"
+        },
+        {
+          "selector": ".sidebar-left-section-content",
+          "count": 125,
+          "sample_text": "Contactslast seen recentlyЮрий ГуртовойЮГlast seen",
+          "attributes": {},
+          "confidence": "medium"
+        }
+      ]
+    },
+    "input": {
+      "by_class": [
+        {
+          "selector": ".input-search",
+          "count": 31,
+          "sample_text": "Search",
+          "attributes": {
+            "type": "div",
+            "placeholder": "",
+            "contenteditable": "false"
+          },
+          "confidence": "high"
+        },
+        {
+          "selector": ".input-field-input.is-empty.input-search-input.with-focus-effect",
+          "count": 31,
+          "sample_text": " ",
+          "attributes": {
+            "type": "text",
+            "placeholder": " ",
+            "contenteditable": "false"
+          },
+          "confidence": "high"
+        }
+      ],
+      "by_href": [],
+      "by_structure": [],
+      "by_attribute": [
+        {
+          "selector": ".btn-icon.rp",
+          "count": 51,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "medium"
+        },
+        {
+          "selector": ".btn-icon.rp.btn-menu-toggle.sidebar-tools-button.is-visible",
+          "count": 51,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "medium"
+        }
+      ]
+    },
+    "navigation": {
+      "by_class": [
+        {
+          "selector": ".sidebar-left-overlay",
+          "count": 85,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "medium"
+        },
+        {
+          "selector": ".folders-sidebar.sidebar-left-common",
+          "count": 85,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "medium"
+        },
+        {
+          "selector": ".sidebar-left-placeholder",
+          "count": 85,
+          "sample_text": "",
+          "attributes": {},
+          "confidence": "medium"
+        }
+      ],
+      "by_href": [],
+      "by_structure": [],
+      "by_attribute": []
+    }
+  },
+  "recommendations": [
+    {
+      "type": "channel_list",
+      "selector": ".row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big.is-muted._Item_5idej_1.active",
+      "confidence": "high",
+      "reason": "Знайдено 175 елементів з цим класом",
+      "element_type": "channel"
+    },
+    {
+      "type": "message_container",
+      "selector": ".sidebar-header.topbar.has-avatar.is-pinned-message-shown",
+      "confidence": "high",
+      "reason": "Знайдено 216 контейнерів повідомлень",
+      "element_type": "message"
+    },
+    {
+      "type": "input_field",
+      "selector": ".input-search",
+      "confidence": "high",
+      "reason": "Знайдено 31 полів вводу",
+      "element_type": "input"
+    }
+  ],
+  "statistics": {
+    "total_elements": 2253,
+    "total_divs": 984,
+    "total_buttons": 51,
+    "total_links": 33,
+    "total_spans": 671,
+    "chatlist_items": 29,
+    "ripple_elements": 99,
+    "sidebar_sections": 12,
+    "message_containers": 23,
+    "input_fields": 22
+  },
+  "timestamp": "2025-09-14T17:56:12.552572"
+}

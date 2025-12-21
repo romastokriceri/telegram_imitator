@@ -1,0 +1,20 @@
+{
+  "parsed_at": "2025-09-14T23:20:33.601304",
+  "total_channels": 2,
+  "channels": [
+    {
+      "name": "Kirill Volkov | TRADE6 312 subscribers",
+      "total_subscribers": 0,
+      "invite_links": [],
+      "error": "Edit button not found after menu",
+      "timestamp": "2025-09-14T23:19:51.663650"
+    },
+    {
+      "name": "Невідомо",
+      "total_subscribers": 0,
+      "invite_links": [],
+      "error": "ElementHandle.click: Element is not attached to the DOM\nCall log:\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n",
+      "timestamp": "2025-09-14T23:20:30.175432"
+    }
+  ]
+}

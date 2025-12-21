@@ -1,0 +1,39 @@
+{
+  "parsed_at": "2025-09-14T22:50:14.911226",
+  "total_channels": 3,
+  "channels": [
+    {
+      "name": "Kirill Volkov | TRADE6 315 subscribers",
+      "total_subscribers": 6315,
+      "invite_links": [
+        {
+          "url": "t.me/kirill_volkov_|_trade6_315_subscribers",
+          "subscribers_count": 6315,
+          "subscribers": [
+            {
+              "username": "test_user",
+              "name": "Test User",
+              "join_date": "2025-09-14T22:50:04.981178"
+            }
+          ]
+        }
+      ],
+      "error": null,
+      "timestamp": "2025-09-14T22:50:04.728853"
+    },
+    {
+      "name": "Помилка",
+      "total_subscribers": 0,
+      "invite_links": [],
+      "error": "ElementHandle.click: Element is not attached to the DOM\nCall log:\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n",
+      "timestamp": "2025-09-14T22:50:10.415860"
+    },
+    {
+      "name": "Помилка",
+      "total_subscribers": 0,
+      "invite_links": [],
+      "error": "ElementHandle.click: Element is not attached to the DOM\nCall log:\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n",
+      "timestamp": "2025-09-14T22:50:12.522744"
+    }
+  ]
+}

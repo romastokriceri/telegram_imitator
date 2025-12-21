@@ -1,0 +1,281 @@
+2025-09-11 17:59:09,578 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-11 17:59:18,644 - INFO - ✅ Авторизація успішна!
+2025-09-11 17:59:19,007 - INFO - 📊 Знайдено 5 каналів
+2025-09-11 17:59:19,015 - INFO - 
+==================================================
+2025-09-11 17:59:19,016 - INFO - 📍 Обробка каналу 1/5
+2025-09-11 17:59:49,025 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-2406221017", waiting until "networkidle"
+
+2025-09-11 17:59:54,125 - INFO - 
+==================================================
+2025-09-11 17:59:54,126 - INFO - 📍 Обробка каналу 2/5
+2025-09-11 18:00:24,128 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-1982794298", waiting until "networkidle"
+
+2025-09-11 18:00:29,196 - INFO - 
+==================================================
+2025-09-11 18:00:29,196 - INFO - 📍 Обробка каналу 3/5
+2025-09-11 18:00:59,212 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-1867858469", waiting until "networkidle"
+
+2025-09-11 18:01:04,263 - INFO - 
+==================================================
+2025-09-11 18:01:04,263 - INFO - 📍 Обробка каналу 4/5
+2025-09-11 18:01:34,270 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-2797005982", waiting until "networkidle"
+
+2025-09-11 18:01:39,364 - INFO - 
+==================================================
+2025-09-11 18:01:39,364 - INFO - 📍 Обробка каналу 5/5
+2025-09-11 18:02:09,373 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-3069516237", waiting until "networkidle"
+
+2025-09-11 18:02:14,438 - INFO - 
+==================================================
+2025-09-11 18:02:14,439 - INFO - 📊 ПІДСУМКИ ПАРСИНГУ:
+2025-09-11 18:02:14,439 - INFO - ✅ Успішно оброблено: 0 каналів
+2025-09-11 18:02:14,439 - INFO - ❌ З помилками: 5 каналів
+2025-09-11 18:02:14,439 - INFO - 💾 Результати збережено: telegram_parse_20250911_180214.json
+2025-09-11 22:15:39,229 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-11 22:16:00,817 - INFO - ✅ Авторизація успішна!
+2025-09-11 22:16:01,310 - INFO - 📊 Знайдено 5 каналів
+2025-09-11 22:16:01,314 - INFO - 
+==================================================
+2025-09-11 22:16:01,315 - INFO - 📍 Обробка каналу 1/5
+2025-09-11 22:16:31,365 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-1867858469", waiting until "networkidle"
+
+2025-09-11 22:16:36,639 - INFO - 
+==================================================
+2025-09-11 22:16:36,639 - INFO - 📍 Обробка каналу 2/5
+2025-09-11 22:17:06,653 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-2406221017", waiting until "networkidle"
+
+2025-09-11 22:17:11,791 - INFO - 
+==================================================
+2025-09-11 22:17:11,791 - INFO - 📍 Обробка каналу 3/5
+2025-09-11 22:17:41,810 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-1982794298", waiting until "networkidle"
+
+2025-09-11 22:17:46,897 - INFO - 
+==================================================
+2025-09-11 22:17:46,918 - INFO - 📍 Обробка каналу 4/5
+2025-09-11 22:18:16,929 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-2797005982", waiting until "networkidle"
+
+2025-09-11 22:18:22,022 - INFO - 
+==================================================
+2025-09-11 22:18:22,023 - INFO - 📍 Обробка каналу 5/5
+2025-09-11 22:18:52,039 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-3069516237", waiting until "networkidle"
+
+2025-09-11 22:18:57,096 - INFO - 
+==================================================
+2025-09-11 22:18:57,097 - INFO - 📊 ПІДСУМКИ ПАРСИНГУ:
+2025-09-11 22:18:57,097 - INFO - ✅ Успішно оброблено: 0 каналів
+2025-09-11 22:18:57,097 - INFO - ❌ З помилками: 5 каналів
+2025-09-11 22:18:57,097 - INFO - 💾 Результати збережено: telegram_parse_20250911_221857.json
+2025-09-11 22:34:56,456 - INFO - 🚀 Запуск парсера з параметрами:
+2025-09-11 22:34:56,456 - INFO -    - Headless: False
+2025-09-11 22:34:56,457 - INFO -    - Фільтрація: False
+2025-09-11 22:34:56,457 - INFO -    - Таймаут: 30000мс
+2025-09-11 22:34:59,684 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-11 22:35:43,704 - INFO - ✅ Авторизація успішна!
+2025-09-11 22:35:43,768 - INFO - 📊 Знайдено 5 каналів
+2025-09-11 22:35:43,837 - INFO - 
+==================================================
+2025-09-11 22:35:43,841 - INFO - 📍 Обробка каналу 1
+2025-09-11 22:36:13,920 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-1867858469", waiting until "networkidle"
+
+2025-09-11 22:36:19,057 - INFO - 
+==================================================
+2025-09-11 22:36:19,058 - INFO - 📍 Обробка каналу 2
+2025-09-11 22:36:49,065 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-2406221017", waiting until "networkidle"
+
+2025-09-11 22:36:54,176 - INFO - 
+==================================================
+2025-09-11 22:36:54,176 - INFO - 📍 Обробка каналу 3
+2025-09-11 22:37:24,180 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-1982794298", waiting until "networkidle"
+
+2025-09-11 22:37:29,290 - INFO - 
+==================================================
+2025-09-11 22:37:29,290 - INFO - 📍 Обробка каналу 4
+2025-09-11 22:37:59,296 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-2797005982", waiting until "networkidle"
+
+2025-09-11 22:38:04,364 - INFO - 
+==================================================
+2025-09-11 22:38:04,364 - INFO - 📍 Обробка каналу 5
+2025-09-11 22:38:34,382 - ERROR - ❌ Помилка навігації до каналу: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#-3069516237", waiting until "networkidle"
+
+2025-09-11 22:38:39,496 - INFO - 
+==================================================
+2025-09-11 22:38:39,497 - INFO - 📊 ПІДСУМКИ ПАРСИНГУ:
+2025-09-11 22:38:39,497 - INFO - ✅ Успішно оброблено: 0 каналів
+2025-09-11 22:38:39,497 - INFO - ❌ З помилками: 0 каналів
+2025-09-11 22:38:39,498 - INFO - 💾 Результати збережено: telegram_parse_20250911_223839.json
+2025-09-11 22:49:28,321 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-11 22:49:38,938 - INFO - ✅ Авторизація успішна!
+2025-09-11 22:49:39,044 - INFO - 📊 Знайдено 5 каналів
+2025-09-11 22:49:41,095 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:49:46,109 - ERROR - ❌ Помилка відкриття інформації: Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator(".chat-info") to be visible
+
+2025-09-11 22:49:48,147 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:49:53,155 - ERROR - ❌ Помилка відкриття інформації: Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator(".chat-info") to be visible
+
+2025-09-11 22:49:55,185 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:50:00,193 - ERROR - ❌ Помилка відкриття інформації: Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator(".chat-info") to be visible
+
+2025-09-11 22:50:02,213 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:50:07,218 - ERROR - ❌ Помилка відкриття інформації: Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator(".chat-info") to be visible
+
+2025-09-11 22:50:09,247 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:50:14,262 - ERROR - ❌ Помилка відкриття інформації: Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator(".chat-info") to be visible
+
+2025-09-11 22:50:14,274 - INFO - 💾 Результати збережено: telegram_parse_20250911_225014.json
+2025-09-11 22:55:25,904 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-11 22:55:44,290 - INFO - ✅ Авторизація успішна!
+2025-09-11 22:55:44,976 - INFO - 📊 Знайдено 5 каналів
+2025-09-11 22:55:47,203 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:56:02,227 - WARNING - ⚠️ Не знайдено жоден селектор для відкриття інформації
+2025-09-11 22:56:04,249 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:56:19,283 - WARNING - ⚠️ Не знайдено жоден селектор для відкриття інформації
+2025-09-11 22:56:21,300 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:56:36,323 - WARNING - ⚠️ Не знайдено жоден селектор для відкриття інформації
+2025-09-11 22:56:38,356 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:56:53,388 - WARNING - ⚠️ Не знайдено жоден селектор для відкриття інформації
+2025-09-11 22:56:55,420 - INFO - ✅ Обробляємо канал: 
+2025-09-11 22:57:10,439 - WARNING - ⚠️ Не знайдено жоден селектор для відкриття інформації
+2025-09-11 22:57:10,440 - INFO - 💾 Результати збережено: telegram_parse_20250911_225710.json
+2025-09-11 23:00:37,599 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-11 23:00:44,695 - INFO - ✅ Авторизація успішна!
+2025-09-11 23:00:44,748 - INFO - 📊 Знайдено 5 каналів
+2025-09-11 23:00:46,817 - INFO - ✅ Обробляємо канал: 
+2025-09-11 23:01:22,197 - ERROR - ❌ Помилка навігації: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator(".chat-title, .peer-title, .person .title") to be visible
+    24 × locator resolved to 39 elements. Proceeding with the first one: <span dir="auto" data-dialog="1" class="peer-title" data-from-name="0" data-thread-id="0" data-with-icons="1" data-me-as-notes="0" data-only-first-name="0" data-peer-id="-1867858469">Kirill Volkov | TRADE</span>
+
+2025-09-11 23:01:34,215 - ERROR - ❌ Помилка навігації: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator(".chat-title, .peer-title, .person .title") to be visible
+    24 × locator resolved to 39 elements. Proceeding with the first one: <span dir="auto" data-dialog="1" class="peer-title" data-from-name="0" data-thread-id="0" data-with-icons="1" data-me-as-notes="0" data-only-first-name="0" data-peer-id="-1867858469">Kirill Volkov | TRADE</span>
+
+2025-09-11 23:01:46,243 - ERROR - ❌ Помилка навігації: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator(".chat-title, .peer-title, .person .title") to be visible
+    24 × locator resolved to 39 elements. Proceeding with the first one: <span dir="auto" data-dialog="1" class="peer-title" data-from-name="0" data-thread-id="0" data-with-icons="1" data-me-as-notes="0" data-only-first-name="0" data-peer-id="-1867858469">Kirill Volkov | TRADE</span>
+
+2025-09-11 23:01:58,269 - ERROR - ❌ Помилка навігації: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator(".chat-title, .peer-title, .person .title") to be visible
+    24 × locator resolved to 39 elements. Proceeding with the first one: <span dir="auto" data-dialog="1" class="peer-title" data-from-name="0" data-thread-id="0" data-with-icons="1" data-me-as-notes="0" data-only-first-name="0" data-peer-id="-1867858469">Kirill Volkov | TRADE</span>
+
+2025-09-11 23:01:58,270 - INFO - 💾 Результати збережено: telegram_parse_20250911_230158.json
+2025-09-11 23:04:41,977 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-11 23:04:48,510 - INFO - ✅ Авторизація успішна!
+2025-09-11 23:04:49,225 - INFO - 📊 Знайдено 5 каналів
+2025-09-11 23:04:52,256 - INFO - ✅ Обробляємо канал: 
+2025-09-11 23:05:26,523 - WARNING - ⚠️ Таймаут очікування заголовка каналу #-2406221017, але продовжуємо
+2025-09-11 23:05:26,523 - INFO - ✅ Обробляємо канал: 
+2025-09-11 23:06:00,637 - WARNING - ⚠️ Таймаут очікування заголовка каналу #-1982794298, але продовжуємо
+2025-09-11 23:06:00,637 - INFO - ✅ Обробляємо канал: 
+2025-09-11 23:06:34,746 - WARNING - ⚠️ Таймаут очікування заголовка каналу #-2797005982, але продовжуємо
+2025-09-11 23:06:34,746 - INFO - ✅ Обробляємо канал: 
+2025-09-11 23:07:08,854 - WARNING - ⚠️ Таймаут очікування заголовка каналу #-3069516237, але продовжуємо
+2025-09-11 23:07:08,854 - INFO - ✅ Обробляємо канал: 
+2025-09-11 23:07:24,927 - INFO - 💾 Результати збережено: telegram_parse_20250911_230724.json
+2025-09-13 19:13:10,347 - INFO - Завантажено 0 селекторів
+2025-09-13 19:13:10,355 - INFO - 🚀 Запуск браузера...
+2025-09-13 19:13:13,293 - INFO - 📱 Відкриття Telegram Web: https://web.telegram.org/k/
+2025-09-13 19:13:43,370 - ERROR - Критична помилка: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-14 16:17:28,724 - INFO - Завантажено 0 селекторів
+2025-09-14 16:17:28,725 - INFO - 🚀 Запуск браузера...
+2025-09-14 16:17:36,648 - INFO - 📱 Відкриття Telegram Web: https://web.telegram.org/k/
+2025-09-14 16:18:22,165 - ERROR - Критична помилка: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-14 16:18:22,266 - ERROR - Не вдалося зробити скріншот: Page.screenshot: Target page, context or browser has been closed
+2025-09-14 16:18:22,269 - ERROR - Не вдалося зберегти DOM: Page.content: Target page, context or browser has been closed
+2025-09-14 16:18:22,813 - INFO - 📄 Звіт збережено: parsing_results\debug_report_20250914_161822.html
+2025-09-14 16:18:25,084 - INFO - Завантажено 0 селекторів
+2025-09-14 16:18:25,085 - INFO - 🚀 Запуск браузера...
+2025-09-14 16:18:26,204 - INFO - 📱 Відкриття Telegram Web: https://web.telegram.org/k/
+2025-09-14 16:18:35,070 - ERROR - Критична помилка: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-14 16:18:35,187 - ERROR - Не вдалося зробити скріншот: Page.screenshot: Target page, context or browser has been closed
+2025-09-14 16:18:35,189 - ERROR - Не вдалося зберегти DOM: Page.content: Target page, context or browser has been closed
+2025-09-14 16:19:34,491 - INFO - Завантажено 0 селекторів
+2025-09-14 16:19:34,491 - INFO - 🚀 Запуск браузера...
+2025-09-14 16:19:35,568 - INFO - 📱 Відкриття Telegram Web: https://web.telegram.org/k/
+2025-09-14 16:19:37,808 - ERROR - Критична помилка: Page.goto: Target page, context or browser has been closed
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-14 16:19:37,900 - ERROR - Не вдалося зробити скріншот: Page.screenshot: Target page, context or browser has been closed
+2025-09-14 16:19:37,902 - ERROR - Не вдалося зберегти DOM: Page.content: Target page, context or browser has been closed
+2025-09-14 16:24:01,862 - INFO - Завантажено 7 селекторів
+2025-09-14 16:24:01,863 - INFO - 🚀 Запуск браузера...
+2025-09-14 16:24:03,989 - INFO - 📱 Відкриття Telegram Web: https://web.telegram.org/k/
+2025-09-14 16:24:34,023 - ERROR - Критична помилка: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-14 17:25:38,919 - INFO - Завантажено 7 селекторів
+2025-09-14 17:25:38,921 - INFO - 🚀 Запуск браузера...
+2025-09-14 17:25:40,925 - INFO - 📱 Відкриття Telegram Web: https://web.telegram.org/k/
+2025-09-14 17:26:10,998 - ERROR - Критична помилка: Page.goto: Timeout 30000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-14 18:15:12,991 - INFO - 📢 Парсимо канал: SATOSHI SECRET9 425 subscribers
+2025-09-14 18:15:18,188 - INFO - 📢 Парсимо канал: ALT.KOД [Vladimyr]8 subscribers
+2025-09-14 18:15:23,342 - INFO - 📢 Парсимо канал: Kirill Volkov | TRADE6 334 subscribers
+2025-09-30 20:47:32,283 - INFO - ⏳ Очікуємо авторизацію користувача...
+2025-09-30 20:47:58,086 - INFO - ✅ Авторизація успішна!
+2025-09-30 20:47:58,984 - INFO - 📊 Знайдено 5 каналів
+2025-09-30 20:48:03,419 - INFO - ✅ Обробляємо канал: 
+2025-09-30 20:48:34,872 - INFO - 💾 Результати збережено: telegram_parse_20250930_204834.json
+2025-09-30 20:48:35,313 - ERROR - Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed\nCall log:\n  - waiting for locator(".peer-title, .chat-title") to be visible\n    28 × locator resolved to 40 elements. Proceeding with the first one: <span dir="auto" data-dialog="1" class="peer-title" data-from-name="0" data-thread-id="0" data-with-icons="1" data-me-as-notes="0" data-only-first-name="0" data-peer-id="-2406221017">ALT.KOД [Vladimyr]</span>\n')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+Call log:
+  - waiting for locator(".peer-title, .chat-title") to be visible
+    28 × locator resolved to 40 elements. Proceeding with the first one: <span dir="auto" data-dialog="1" class="peer-title" data-from-name="0" data-thread-id="0" data-with-icons="1" data-me-as-notes="0" data-only-first-name="0" data-peer-id="-2406221017">ALT.KOД [Vladimyr]</span>
+

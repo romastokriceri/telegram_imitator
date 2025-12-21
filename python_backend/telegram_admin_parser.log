@@ -1,0 +1,1001 @@
+2025-09-15 20:25:41,345 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-15 20:25:43,883 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-15 20:26:20,043 - INFO - ✅ Знайдено 8 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big
+2025-09-15 20:26:20,057 - INFO - ✅ Знайдено 3 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big.is-muted
+2025-09-15 20:26:20,088 - INFO - ✅ Знайдено 8 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big._Item_5idej_1
+2025-09-15 20:26:28,265 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar .chat-info div
+2025-09-15 20:26:28,272 - INFO - 📢 Канал: Telegramservice notifications
+2025-09-15 20:26:38,498 - INFO - ✅ Знайдено селектор для Subscribers count: .dialog-subtitle-span.dialog-subtitle-span-overflow
+2025-09-15 20:26:39,158 - INFO - Got difference for account updates
+2025-09-15 20:26:48,596 - WARNING - ❌ Не знайдено селектор для: Pinned message
+2025-09-15 20:26:48,597 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 20:27:18,684 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 20:27:20,737 - INFO - ✅ Доступ до налаштувань
+2025-09-15 20:28:08,854 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar.is-pinned-message-shown .chat-info div
+2025-09-15 20:28:08,873 - INFO - 📢 Канал: SATOSHI SECRET9 366 subscribers
+2025-09-15 20:28:08,895 - INFO - ✅ Знайдено селектор для Subscribers count: span:has-text("subscribers")
+2025-09-15 20:28:08,962 - INFO - ✅ Знайдено селектор для Pinned message: .pinned-message.pinned-container
+2025-09-15 20:28:08,970 - INFO - 📌 Pinned: Pinned Message Правила торговли по моим сделкам 
+
+1. Размер позиции
+
+Вход в сделку осуществляется с...
+2025-09-15 20:28:08,973 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 20:28:29,758 - INFO - Got difference for account updates
+2025-09-15 20:28:39,090 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 20:28:41,215 - INFO - ✅ Доступ до налаштувань
+2025-09-15 20:29:42,272 - ERROR - Помилка web парсингу каналу: ElementHandle.click: Timeout 60000ms exceeded.
+Call log:
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="btn-menu-overlay"></div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="btn-menu-overlay"></div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+  26 × retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu-overlay"></div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu-overlay"></div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="btn-menu-overlay"></div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 20:30:43,360 - ERROR - Помилка web парсингу каналу: ElementHandle.click: Timeout 60000ms exceeded.
+Call log:
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    105 × waiting for element to be visible, enabled and stable
+        - element is visible, enabled and stable
+        - scrolling into view if needed
+        - done scrolling
+        - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+      - retrying click action
+        - waiting 500ms
+
+2025-09-15 20:31:44,457 - ERROR - Помилка web парсингу каналу: ElementHandle.click: Timeout 60000ms exceeded.
+Call log:
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="btn-menu-item rp-overflow">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - <div class="btn-menu-item rp-overflow">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+  26 × retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu-item rp-overflow">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu-item rp-overflow">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <div class="btn-menu bottom-right active was-open">…</div> from <div class="sidebar-header main-search-sidebar-header can-have-forum">…</div> subtree intercepts pointer events
+  - retrying click action
+    - waiting 500ms
+
+2025-09-15 20:31:46,100 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-15 20:31:46,100 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-15 20:35:42,769 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-15 20:35:42,976 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-15 20:36:13,674 - INFO - Got difference for account updates
+2025-09-15 20:36:20,341 - INFO - ✅ Знайдено 8 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big
+2025-09-15 20:36:20,365 - INFO - ✅ Знайдено 3 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big.is-muted
+2025-09-15 20:36:20,381 - INFO - ✅ Знайдено 8 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big._Item_5idej_1
+2025-09-15 20:36:28,522 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar .chat-info div
+2025-09-15 20:36:28,528 - INFO - 📢 Канал: Кирилл Сергейчукlast seen recently
+2025-09-15 20:36:30,200 - INFO - Got difference for account updates
+2025-09-15 20:36:38,578 - INFO - ✅ Знайдено селектор для Subscribers count: .dialog-subtitle-span.dialog-subtitle-span-overflow
+2025-09-15 20:36:48,614 - WARNING - ❌ Не знайдено селектор для: Pinned message
+2025-09-15 20:36:48,615 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 20:37:18,668 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 20:37:20,743 - INFO - ✅ Доступ до налаштувань
+2025-09-15 20:38:20,751 - ERROR - Помилка web парсингу каналу: Page.go_back: Timeout 60000ms exceeded.
+Call log:
+  - waiting for navigation until "load"
+
+2025-09-15 20:38:29,850 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar .chat-info div
+2025-09-15 20:38:29,856 - INFO - 📢 Канал: Saved Messages
+2025-09-15 20:38:39,890 - INFO - ✅ Знайдено селектор для Subscribers count: .dialog-subtitle-span.dialog-subtitle-span-overflow
+2025-09-15 20:38:44,495 - INFO - Got difference for account updates
+2025-09-15 20:38:49,925 - WARNING - ❌ Не знайдено селектор для: Pinned message
+2025-09-15 20:38:49,933 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 20:39:19,985 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 20:39:22,044 - INFO - ✅ Доступ до налаштувань
+2025-09-15 20:40:22,058 - ERROR - Помилка web парсингу каналу: Page.go_back: Timeout 60000ms exceeded.
+Call log:
+  - waiting for navigation until "load"
+
+2025-09-15 20:40:24,824 - INFO - Got difference for account updates
+2025-09-15 20:40:26,184 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar.is-pinned-message-shown .chat-info div
+2025-09-15 20:40:26,205 - INFO - 📢 Канал: Kirill Volkov | TRADE6 276 subscribers
+2025-09-15 20:40:26,265 - INFO - ✅ Знайдено селектор для Subscribers count: span:has-text("subscribers")
+2025-09-15 20:40:26,321 - INFO - ✅ Знайдено селектор для Pinned message: .pinned-message.pinned-container
+2025-09-15 20:40:26,336 - INFO - 📌 Pinned: Pinned Message Photo, Всем салют!  Меня зовут Кирилл, и большую часть жизни я не понаслышке знал, ч...
+2025-09-15 20:40:26,337 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 20:40:56,418 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 20:40:58,498 - INFO - ✅ Доступ до налаштувань
+2025-09-15 20:41:58,516 - ERROR - Помилка web парсингу каналу: Page.go_back: Timeout 60000ms exceeded.
+Call log:
+  - waiting for navigation until "load"
+
+2025-09-15 20:42:07,643 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar .chat-info div
+2025-09-15 20:42:07,648 - INFO - 📢 Канал: Telegramservice notifications
+2025-09-15 20:42:17,671 - INFO - ✅ Знайдено селектор для Subscribers count: .dialog-subtitle-span.dialog-subtitle-span-overflow
+2025-09-15 20:42:27,705 - WARNING - ❌ Не знайдено селектор для: Pinned message
+2025-09-15 20:42:27,706 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 20:42:57,780 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 20:42:59,842 - INFO - ✅ Доступ до налаштувань
+2025-09-15 20:43:59,847 - ERROR - Помилка web парсингу каналу: Page.go_back: Timeout 60000ms exceeded.
+Call log:
+  - waiting for navigation until "load"
+
+2025-09-15 20:44:08,991 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar .chat-info div
+2025-09-15 20:44:08,997 - INFO - 📢 Канал: TTEST_API_FRIEND_ONLY3 subscribers
+2025-09-15 20:44:09,011 - INFO - ✅ Знайдено селектор для Subscribers count: span:has-text("subscribers")
+2025-09-15 20:44:19,037 - WARNING - ❌ Не знайдено селектор для: Pinned message
+2025-09-15 20:44:19,039 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 20:44:49,129 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 20:44:51,197 - INFO - ✅ Доступ до налаштувань
+2025-09-15 20:45:51,202 - ERROR - Помилка web парсингу каналу: Page.go_back: Timeout 60000ms exceeded.
+Call log:
+  - waiting for navigation until "load"
+
+2025-09-15 20:45:52,713 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-15 20:45:52,713 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-15 22:38:13,846 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-15 22:38:13,936 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-15 22:38:45,881 - INFO - ✅ Знайдено 8 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big
+2025-09-15 22:38:45,999 - INFO - ✅ Знайдено 3 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big.is-muted
+2025-09-15 22:38:46,030 - INFO - ✅ Знайдено 8 каналів за .row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big._Item_5idej_1
+2025-09-15 22:38:46,050 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:38:50,528 - INFO - Got difference for account updates
+2025-09-15 22:38:54,976 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar .chat-info div
+2025-09-15 22:38:54,986 - INFO - 📢 Канал: Saved Messages
+2025-09-15 22:39:05,022 - INFO - ✅ Знайдено селектор для Subscribers count: .dialog-subtitle-span.dialog-subtitle-span-overflow
+2025-09-15 22:39:15,044 - WARNING - ❌ Не знайдено селектор для: Pinned message
+2025-09-15 22:39:15,047 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 22:39:15,064 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:39:45,666 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 22:39:47,778 - INFO - ✅ Доступ до налаштувань
+2025-09-15 22:39:54,984 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:39:58,648 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar.is-pinned-message-shown .chat-info div
+2025-09-15 22:39:58,658 - INFO - 📢 Канал: SATOSHI SECRET9 353 subscribers
+2025-09-15 22:39:58,702 - INFO - ✅ Знайдено селектор для Subscribers count: span:has-text("subscribers")
+2025-09-15 22:39:58,783 - INFO - ✅ Знайдено селектор для Pinned message: .pinned-message.pinned-container
+2025-09-15 22:39:58,817 - INFO - 📌 Pinned: Pinned Message Правила торговли по моим сделкам 
+
+1. Размер позиции
+
+Вход в сделку осуществляется с...
+2025-09-15 22:39:58,825 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 22:39:58,868 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:40:29,481 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 22:40:31,593 - INFO - ✅ Доступ до налаштувань
+2025-09-15 22:40:32,628 - INFO - ✅ Закрито оверлей: .btn-menu-overlay
+2025-09-15 22:40:33,148 - INFO - ✅ Закрито оверлей: .btn-menu.bottom-right.active.was-open
+2025-09-15 22:40:33,667 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:40:42,381 - INFO - ✅ Знайдено селектор для Channel name: .sidebar-header.topbar.has-avatar .chat-info div
+2025-09-15 22:40:42,388 - INFO - 📢 Канал: TTEST_API_FRIEND_ONLY3 subscribers
+2025-09-15 22:40:42,400 - INFO - ✅ Знайдено селектор для Subscribers count: span:has-text("subscribers")
+2025-09-15 22:40:52,436 - WARNING - ❌ Не знайдено селектор для: Pinned message
+2025-09-15 22:40:52,437 - INFO - 🔍 Пошук кнопки Edit...
+2025-09-15 22:40:52,470 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:23,050 - INFO - ✅ Знайдено селектор для Edit button: .sidebar-tools-button
+2025-09-15 22:41:25,155 - INFO - ✅ Доступ до налаштувань
+2025-09-15 22:41:35,185 - WARNING - Помилка go_back: Page.go_back: Timeout 10000ms exceeded.
+Call log:
+  - waiting for navigation until "load"
+. Перезавантаження сторінки...
+2025-09-15 22:41:39,930 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:40,447 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:42,475 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:42,993 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:45,013 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:45,523 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:46,558 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:47,072 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:49,095 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:49,612 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:51,639 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:52,143 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:53,174 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:53,692 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:55,721 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:56,225 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:58,246 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:41:58,755 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:41:59,790 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:00,302 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:02,335 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:02,859 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:04,878 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:05,392 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:06,427 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:06,935 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:08,957 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:09,471 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:11,494 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:12,000 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:13,032 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:13,548 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:15,578 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:16,087 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:18,130 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:18,649 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:19,678 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:20,186 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:22,206 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:22,715 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:24,742 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:25,255 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:26,281 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:26,786 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:28,814 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:29,325 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:31,346 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:31,853 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:32,884 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:33,393 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:35,415 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:35,926 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:37,944 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:38,459 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:39,483 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:39,993 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:42,017 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:42,528 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:44,547 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:45,048 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:46,072 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:46,583 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:48,614 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:49,124 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:51,150 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:51,656 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:52,688 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:53,206 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:55,237 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:55,747 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:57,779 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:58,288 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:42:59,319 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:42:59,824 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:01,845 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:02,354 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:04,387 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:04,895 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:05,924 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:06,430 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:08,457 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:08,965 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:11,000 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:11,521 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:12,547 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:13,067 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:15,083 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:15,594 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:17,618 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:18,125 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:19,148 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:19,660 - ERROR - Помилка web парсингу каналу (спроба 1): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:21,684 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:22,204 - ERROR - Помилка web парсингу каналу (спроба 2): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:24,230 - INFO - ✅ Закрито оверлей: .btn-menu-item.rp-overflow
+2025-09-15 22:43:24,739 - ERROR - Помилка web парсингу каналу (спроба 3): ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-09-15 22:43:26,229 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-15 22:43:26,230 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-16 23:14:17,273 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-16 23:14:18,572 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-16 23:14:30,060 - INFO - ✅ Використано існуючу сесію
+2025-09-16 23:14:46,492 - INFO - Got difference for account updates
+2025-09-16 23:14:54,491 - WARNING - ❌ Не знайдено селектор для: Side menu
+2025-09-16 23:14:55,877 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-16 23:14:55,878 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-16 23:19:21,835 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-16 23:19:21,894 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-16 23:19:22,920 - INFO - ✅ Використано існуючу сесію
+2025-09-16 23:19:36,776 - INFO - Got difference for account updates
+2025-09-16 23:19:46,753 - INFO - ✅ Знайдено селектор для Side menu: .sidebar-header
+2025-09-16 23:19:49,044 - INFO - ✅ Відкрито бокове меню
+2025-09-16 23:19:50,497 - INFO - Список усіх знайдених каналів для дебагу:
+2025-09-16 23:19:51,456 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-16 23:19:51,456 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-17 17:59:49,401 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-17 17:59:49,486 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-17 17:59:49,978 - INFO - ✅ Використано існуючу сесію
+2025-09-17 18:01:27,381 - INFO - Got difference for account updates
+2025-09-17 18:01:37,211 - INFO - ✅ Знайдено селектор для Side menu: .sidebar-header
+2025-09-17 18:01:39,440 - INFO - ✅ Відкрито бокове меню
+2025-09-17 18:01:40,640 - INFO - Список усіх знайдених каналів для дебагу:
+2025-09-17 18:01:41,161 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-17 18:01:41,161 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-19 19:23:24,959 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-19 19:23:25,046 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-19 19:23:25,404 - INFO - ✅ Використано існуючу сесію
+2025-09-19 19:24:01,912 - INFO - ✅ Знайдено селектор для Side menu: .sidebar-header
+2025-09-19 19:24:04,125 - INFO - ✅ Відкрито бокове меню
+2025-09-19 19:24:05,666 - INFO - Список усіх знайдених каналів для дебагу:
+2025-09-19 19:24:06,264 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-19 19:24:06,265 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-19 20:20:34,391 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-19 20:20:34,434 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-19 20:20:35,067 - ERROR - Помилка отримання інвайт-посилань: Cannot cast NoneType to any kind of Peer.
+2025-09-19 20:20:35,168 - WARNING - Немає адмін прав для каналу SATOSHI SECRET
+2025-09-19 20:20:35,274 - WARNING - Немає адмін прав для каналу Kirill Volkov | TRADE
+2025-09-19 20:20:35,376 - ERROR - Помилка отримання інвайт-посилань: Cannot cast NoneType to any kind of Peer.
+2025-09-19 20:20:35,479 - ERROR - Помилка отримання інвайт-посилань: Cannot cast NoneType to any kind of Peer.
+2025-09-19 20:20:35,480 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-19 20:20:35,481 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-19 20:21:51,017 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:21:51,023 - INFO - 📊 Аналіз каналу: ALT.KOД [Vladimyr]8 subscribers
+2025-09-19 20:22:11,071 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:22:11,072 - ERROR - Не вдалося перейти до інвайт-посилань каналу ALT.KOД [Vladimyr]8 subscribers
+2025-09-19 20:22:24,193 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:22:24,202 - INFO - 📊 Аналіз каналу: SATOSHI SECRETSCAM8 614 subscribers
+2025-09-19 20:22:44,245 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:22:44,249 - ERROR - Не вдалося перейти до інвайт-посилань каналу SATOSHI SECRETSCAM8 614 subscribers
+2025-09-19 20:22:57,342 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:22:57,348 - INFO - 📊 Аналіз каналу: Telegramservice notifications
+2025-09-19 20:23:17,403 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:23:17,403 - ERROR - Не вдалося перейти до інвайт-посилань каналу Telegramservice notifications
+2025-09-19 20:23:30,519 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:23:30,525 - INFO - 📊 Аналіз каналу: Kirill Volkov | TRADESCAM5 584 subscribers
+2025-09-19 20:23:50,558 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:23:50,559 - ERROR - Не вдалося перейти до інвайт-посилань каналу Kirill Volkov | TRADESCAM5 584 subscribers
+2025-09-19 20:24:03,645 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:24:03,659 - INFO - 📊 Аналіз каналу: Saved Messages
+2025-09-19 20:24:23,698 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:24:23,699 - ERROR - Не вдалося перейти до інвайт-посилань каналу Saved Messages
+2025-09-19 20:24:36,816 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:24:36,822 - INFO - 📊 Аналіз каналу: TEST_API_FRIEND_ONLY3 subscribers
+2025-09-19 20:24:56,874 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:24:56,875 - ERROR - Не вдалося перейти до інвайт-посилань каналу TEST_API_FRIEND_ONLY3 subscribers
+2025-09-19 20:25:09,972 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:25:09,978 - INFO - 📊 Аналіз каналу: Test Analytics4 subscribers
+2025-09-19 20:25:30,013 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:25:30,014 - ERROR - Не вдалося перейти до інвайт-посилань каналу Test Analytics4 subscribers
+2025-09-19 20:25:43,106 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:25:43,112 - INFO - 📊 Аналіз каналу: Кирилл Сергейчукlast seen recently
+2025-09-19 20:26:03,167 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:26:03,168 - ERROR - Не вдалося перейти до інвайт-посилань каналу Кирилл Сергейчукlast seen recently
+2025-09-19 20:26:16,277 - INFO - ✅ Знайдено селектор для Channel name: div.content
+2025-09-19 20:26:16,284 - INFO - 📊 Аналіз каналу: Юрий Гуртовойlast seen recently
+2025-09-19 20:26:27,147 - WARNING - ❌ Не знайдено селектор для: Edit button
+2025-09-19 20:26:27,148 - ERROR - Не вдалося перейти до інвайт-посилань каналу Юрий Гуртовойlast seen recently
+2025-09-19 20:26:27,150 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,151 - ERROR - Future exception was never retrieved
+future: <Future finished exception=TargetClosedError('Target page, context or browser has been closed\nCall log:\n  - waiting for locator(".btn-edit") to be visible\n')>
+playwright._impl._errors.TargetClosedError: Target page, context or browser has been closed
+Call log:
+  - waiting for locator(".btn-edit") to be visible
+
+2025-09-19 20:26:27,153 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,156 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,161 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,179 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,207 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,214 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,222 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,225 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,228 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,234 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,242 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,258 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,261 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,263 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,265 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,270 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,272 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,275 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,277 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,279 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,281 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,285 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,288 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,291 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,293 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,295 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,297 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,300 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,305 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,308 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,310 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,312 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,314 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,317 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,320 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,322 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,324 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,326 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,328 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,330 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,332 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,340 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,342 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,344 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,346 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,349 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,355 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,357 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,360 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,364 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,370 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,375 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,377 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,379 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,382 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,384 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 20:26:27,387 - ERROR - Помилка обробки каналу: ElementHandle.query_selector: Target page, context or browser has been closed
+2025-09-19 22:01:24,062 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-19 22:01:24,117 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-19 22:01:24,685 - INFO - ✅ Використано існуючу сесію
+2025-09-19 22:02:30,668 - INFO - Got difference for account updates
+2025-09-19 22:02:40,237 - INFO - ✅ Знайдено селектор для Side menu: .sidebar-header
+2025-09-19 22:02:42,324 - INFO - ✅ Відкрито бокове меню
+2025-09-19 22:02:44,740 - INFO - Список усіх знайдених каналів для дебагу:
+2025-09-19 22:02:45,819 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-19 22:02:45,820 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-19 22:02:52,550 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-19 22:02:52,597 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-19 22:02:53,470 - INFO - ✅ Використано існуючу сесію
+2025-09-19 22:03:24,626 - ERROR - Критична помилка: 
+2025-09-19 22:03:56,671 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-19 22:03:56,718 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-19 22:03:57,421 - INFO - ✅ Використано існуючу сесію
+2025-09-19 22:04:55,854 - INFO - Got difference for account updates
+2025-09-19 22:05:05,817 - INFO - ✅ Знайдено селектор для Side menu: .sidebar-header
+2025-09-19 22:05:08,015 - INFO - ✅ Відкрито бокове меню
+2025-09-19 22:05:11,763 - ERROR - Критична помилка: Page.query_selector_all: Target page, context or browser has been closed
+2025-09-19 22:05:11,765 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-19 22:05:11,766 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-19 22:11:33,647 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-19 22:11:33,715 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-19 22:11:34,300 - INFO - ✅ Using existing session
+2025-09-19 22:11:53,421 - ERROR - Critical error: 'coroutine' object is not subscriptable
+2025-09-19 22:11:54,081 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-19 22:11:54,083 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 11:21:36,293 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 11:21:36,406 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 11:21:36,884 - INFO - ✅ Використано існуючу сесію
+2025-09-23 11:22:07,677 - ERROR - Критична помилка: Page.wait_for_selector: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator(".chatlist") to be visible
+
+2025-09-23 11:22:08,000 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 11:22:08,001 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 11:23:49,724 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 11:23:49,804 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 11:23:50,409 - INFO - ✅ Використано існуючу сесію
+2025-09-23 11:26:02,385 - INFO - Got difference for account updates
+2025-09-23 11:26:07,316 - INFO - ✅ Знайдено селектор для Side menu: #column-right > div > div
+2025-09-23 11:26:09,417 - INFO - ✅ Відкрито бокове меню
+2025-09-23 11:26:11,910 - INFO - Список усіх знайдених каналів для дебагу:
+2025-09-23 11:26:12,445 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 11:26:12,445 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 14:08:39,616 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 14:08:39,661 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 14:08:40,831 - INFO - Using existing Telethon session
+2025-09-23 14:09:44,332 - INFO - Got difference for account updates
+2025-09-23 14:10:10,912 - ERROR - Critical error: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-23 14:10:11,409 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 14:10:11,410 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 14:10:11,469 - INFO - Saved results to fixed_results\channels_20250923_141011.json
+2025-09-23 16:03:16,308 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 16:03:16,404 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 16:03:16,854 - INFO - ✅ Використано існуючу сесію Telethon
+2025-09-23 16:04:46,948 - ERROR - Критична помилка: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-23 16:04:46,950 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 16:04:46,951 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 22:13:24,201 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 22:13:24,278 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 22:13:24,971 - INFO - ✅ Використано існуючу сесію Telethon
+2025-09-23 22:14:55,224 - ERROR - Критична помилка: Page.goto: Timeout 90000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/", waiting until "networkidle"
+
+2025-09-23 22:14:55,225 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 22:14:55,226 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 23:12:40,662 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 23:12:40,776 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 23:12:41,564 - INFO - ✅ Використано існуючу сесію Telethon
+2025-09-23 23:22:04,197 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 23:22:04,210 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 23:37:49,276 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 23:37:49,321 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 23:37:49,924 - INFO - ✅ Використано існуючу сесію Telethon
+2025-09-23 23:38:30,353 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 23:38:30,354 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-23 23:38:37,455 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-23 23:38:37,521 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-23 23:38:37,882 - INFO - ✅ Використано існуючу сесію Telethon
+2025-09-23 23:41:57,017 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-23 23:41:57,018 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-30 20:45:09,004 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-30 20:45:09,085 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-30 20:45:10,602 - INFO - ✅ Використано існуючу сесію Telethon
+2025-09-30 20:45:53,680 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-09-30 20:45:53,734 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-09-30 21:31:39,831 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-30 21:31:39,916 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-09-30 21:31:40,731 - INFO - ✅ Використано існуючу сесію Telethon
+2025-09-30 22:03:19,498 - WARNING - Server closed the connection: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-09-30 22:03:19,530 - INFO - Connection closed while receiving data: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-09-30 22:03:19,599 - INFO - Closing current connection to begin reconnect...
+2025-09-30 22:03:19,669 - INFO - <class 'ConnectionAbortedError'> during disconnect: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-09-30 22:03:19,782 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-09-30 22:03:19,872 - WARNING - Attempt 1 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-09-30 22:03:20,943 - WARNING - Attempt 2 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-01 11:39:04,807 - WARNING - Attempt 3 at connecting failed: OSError: [WinError 1232] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-01 11:39:06,340 - WARNING - Attempt 4 at connecting failed: OSError: [WinError 1232] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-01 11:39:07,599 - WARNING - Attempt 5 at connecting failed: OSError: [WinError 1232] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-01 11:39:18,615 - WARNING - Attempt 6 at connecting failed: TimeoutError: 
+2025-10-01 11:39:19,641 - INFO - Failed reconnection attempt 1 with ConnectionError
+2025-10-01 11:39:20,656 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-01 11:39:30,663 - WARNING - Attempt 1 at connecting failed: TimeoutError: 
+2025-10-01 11:39:31,779 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-01 11:39:31,882 - WARNING - Server resent the older message 7556170206856965121, ignoring
+2025-10-01 13:19:43,285 - WARNING - Server closed the connection: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-01 13:19:43,323 - INFO - Connection closed while receiving data: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-01 13:19:43,400 - INFO - Closing current connection to begin reconnect...
+2025-10-01 13:19:43,439 - INFO - <class 'ConnectionAbortedError'> during disconnect: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-01 13:19:43,521 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-01 13:19:53,620 - WARNING - Attempt 1 at connecting failed: TimeoutError: 
+2025-10-01 13:20:04,635 - WARNING - Attempt 2 at connecting failed: TimeoutError: 
+2025-10-01 13:20:15,662 - WARNING - Attempt 3 at connecting failed: TimeoutError: 
+2025-10-01 13:20:26,687 - WARNING - Attempt 4 at connecting failed: TimeoutError: 
+2025-10-01 13:20:37,713 - WARNING - Attempt 5 at connecting failed: TimeoutError: 
+2025-10-01 13:20:38,776 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-01 15:36:05,806 - WARNING - Server closed the connection: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-01 15:36:05,871 - INFO - Connection closed while receiving data: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-01 15:36:05,972 - INFO - Closing current connection to begin reconnect...
+2025-10-01 15:36:06,038 - INFO - <class 'ConnectionAbortedError'> during disconnect: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-01 15:36:06,081 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-01 15:36:06,120 - WARNING - Attempt 1 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-01 15:36:07,200 - WARNING - Attempt 2 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-01 16:45:08,744 - WARNING - Attempt 3 at connecting failed: TimeoutError: 
+2025-10-01 16:45:09,782 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-01 20:14:14,039 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-01 20:14:14,055 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-02 22:35:22,299 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-02 22:35:22,396 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-02 22:35:22,935 - INFO - ✅ Using existing Telethon session
+2025-10-02 22:37:25,669 - ERROR - Navigation error https://web.telegram.org/k/#@xnndndndjjdd: Page.goto: Timeout 120000ms exceeded.
+Call log:
+  - navigating to "https://web.telegram.org/k/#@xnndndndjjdd", waiting until "domcontentloaded"
+
+2025-10-02 22:37:38,538 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-02 22:37:38,538 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-02 22:44:32,478 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-02 22:44:32,521 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-02 22:44:33,227 - INFO - ✅ Using existing Telethon session
+2025-10-02 22:44:37,296 - ERROR - Error selecting channel TEST_API_FRIEND_ONLY: ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-10-02 22:44:41,772 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-02 22:44:41,773 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-02 23:03:12,401 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-02 23:03:12,539 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-02 23:03:12,962 - INFO - ✅ Using existing Telethon session
+2025-10-02 23:03:15,396 - ERROR - Error selecting channel TEST_API_FRIEND_ONLY: ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-10-02 23:03:19,704 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-02 23:03:19,705 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-03 12:59:45,561 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-03 12:59:45,761 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-03 12:59:47,116 - INFO - ✅ Using existing Telethon session
+2025-10-03 12:59:50,825 - ERROR - Error selecting channel TEST_API_FRIEND_ONLY: ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-10-03 12:59:55,961 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-03 12:59:55,961 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-03 15:09:44,063 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-03 15:09:44,113 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-03 15:09:44,749 - INFO - ✅ Using existing Telethon session
+2025-10-03 15:09:48,126 - ERROR - Error selecting channel TEST_API_FRIEND_ONLY: ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+
+2025-10-03 15:09:52,740 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-03 15:09:52,741 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-03 16:08:11,199 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-03 16:08:11,262 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-03 16:08:11,677 - INFO - ✅ Using existing Telethon session
+2025-10-03 16:08:45,067 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-03 16:08:45,068 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-03 17:26:56,944 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-03 17:26:57,005 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-03 17:26:57,489 - INFO - ✅ Using existing Telethon session
+2025-10-03 17:27:19,343 - ERROR - Click error #column-center > div > div.sidebar-header > button.back-button: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("#column-center > div > div.sidebar-header > button.back-button") to be visible
+
+2025-10-03 17:27:31,545 - ERROR - Click error #column-center > div > div.sidebar-header > button.back-button: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("#column-center > div > div.sidebar-header > button.back-button") to be visible
+
+2025-10-03 17:27:40,199 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-03 17:27:40,200 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-04 17:08:43,612 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-04 17:08:43,664 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-04 17:08:44,296 - INFO - ✅ Using existing Telethon session
+2025-10-04 18:19:12,011 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-04 18:19:12,069 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-04 18:19:12,486 - INFO - ✅ Using existing Telethon session
+2025-10-04 18:53:56,098 - WARNING - Server closed the connection: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-04 18:53:56,136 - INFO - Connection closed while receiving data: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-04 18:53:56,244 - INFO - Closing current connection to begin reconnect...
+2025-10-04 18:53:56,323 - INFO - <class 'ConnectionAbortedError'> during disconnect: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-04 18:53:56,365 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-04 18:53:56,403 - WARNING - Attempt 1 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-04 18:53:57,486 - WARNING - Attempt 2 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-05 20:57:45,706 - WARNING - Attempt 3 at connecting failed: TimeoutError: 
+2025-10-05 20:57:56,704 - WARNING - Attempt 4 at connecting failed: TimeoutError: 
+2025-10-05 20:58:07,705 - WARNING - Attempt 5 at connecting failed: TimeoutError: 
+2025-10-05 20:58:08,855 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-05 20:58:09,005 - WARNING - Server resent the older message 7557798501230618625, ignoring
+2025-10-05 20:58:09,172 - INFO - Got difference for account updates
+2025-10-05 21:24:31,600 - INFO - Got difference for account updates
+2025-10-05 21:26:11,583 - INFO - Got difference for account updates
+2025-10-05 21:28:41,649 - INFO - Got difference for account updates
+2025-10-05 22:39:16,928 - WARNING - Server closed the connection: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-05 22:39:16,992 - INFO - Connection closed while receiving data: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-05 22:39:17,087 - INFO - Closing current connection to begin reconnect...
+2025-10-05 22:39:17,148 - INFO - <class 'ConnectionAbortedError'> during disconnect: [WinError 1236] Подключение к сети было разорвано локальной системой
+2025-10-05 22:39:17,187 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-05 22:39:17,224 - WARNING - Attempt 1 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-05 22:39:18,261 - WARNING - Attempt 2 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-06 21:08:23,345 - WARNING - Attempt 3 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-06 21:08:24,359 - WARNING - Attempt 4 at connecting failed: OSError: [WinError 1231] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-06 21:08:25,379 - WARNING - Attempt 5 at connecting failed: OSError: [WinError 1232] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-06 21:08:26,409 - WARNING - Attempt 6 at connecting failed: OSError: [WinError 1232] Сетевая папка недоступна. За информацией о разрешении проблем в сети обратитесь к справочной системе Windows
+2025-10-06 21:08:27,421 - INFO - Failed reconnection attempt 1 with ConnectionError
+2025-10-06 21:08:28,510 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-06 21:08:38,664 - WARNING - Attempt 1 at connecting failed: TimeoutError: 
+2025-10-06 21:08:49,674 - WARNING - Attempt 2 at connecting failed: TimeoutError: 
+2025-10-06 21:09:00,673 - WARNING - Attempt 3 at connecting failed: TimeoutError: 
+2025-10-06 21:09:11,674 - WARNING - Attempt 4 at connecting failed: TimeoutError: 
+2025-10-06 21:09:22,675 - WARNING - Attempt 5 at connecting failed: TimeoutError: 
+2025-10-06 21:09:33,675 - WARNING - Attempt 6 at connecting failed: TimeoutError: 
+2025-10-06 21:09:34,674 - INFO - Failed reconnection attempt 2 with ConnectionError
+2025-10-06 21:09:35,674 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-06 21:09:45,690 - WARNING - Attempt 1 at connecting failed: TimeoutError: 
+2025-10-06 21:09:56,690 - WARNING - Attempt 2 at connecting failed: TimeoutError: 
+2025-10-06 21:10:07,690 - WARNING - Attempt 3 at connecting failed: TimeoutError: 
+2025-10-06 21:10:18,691 - WARNING - Attempt 4 at connecting failed: TimeoutError: 
+2025-10-06 21:10:29,691 - WARNING - Attempt 5 at connecting failed: TimeoutError: 
+2025-10-06 21:10:40,691 - WARNING - Attempt 6 at connecting failed: TimeoutError: 
+2025-10-06 21:10:41,691 - INFO - Failed reconnection attempt 3 with ConnectionError
+2025-10-06 21:10:42,691 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-06 21:10:52,692 - WARNING - Attempt 1 at connecting failed: TimeoutError: 
+2025-10-06 21:11:03,692 - WARNING - Attempt 2 at connecting failed: TimeoutError: 
+2025-10-06 21:11:14,691 - WARNING - Attempt 3 at connecting failed: TimeoutError: 
+2025-10-06 21:11:25,692 - WARNING - Attempt 4 at connecting failed: TimeoutError: 
+2025-10-06 21:11:36,727 - WARNING - Attempt 5 at connecting failed: TimeoutError: 
+2025-10-06 21:11:47,742 - WARNING - Attempt 6 at connecting failed: TimeoutError: 
+2025-10-06 21:11:48,760 - INFO - Failed reconnection attempt 4 with ConnectionError
+2025-10-06 21:11:49,760 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-06 21:11:59,760 - WARNING - Attempt 1 at connecting failed: TimeoutError: 
+2025-10-06 21:12:10,776 - WARNING - Attempt 2 at connecting failed: TimeoutError: 
+2025-10-06 21:12:21,778 - WARNING - Attempt 3 at connecting failed: TimeoutError: 
+2025-10-06 21:12:32,778 - WARNING - Attempt 4 at connecting failed: TimeoutError: 
+2025-10-06 21:12:43,777 - WARNING - Attempt 5 at connecting failed: TimeoutError: 
+2025-10-06 21:12:54,777 - WARNING - Attempt 6 at connecting failed: TimeoutError: 
+2025-10-06 21:12:55,776 - INFO - Failed reconnection attempt 5 with ConnectionError
+2025-10-06 21:12:56,777 - ERROR - Automatic reconnection failed 5 time(s)
+2025-10-06 21:12:56,778 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-06 21:12:56,778 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-06 21:12:56,778 - WARNING - Error executing high-level request after reconnect: <class 'ConnectionError'>: Connection to Telegram failed 5 time(s)
+2025-10-07 13:52:34,131 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-07 13:52:34,200 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-07 13:52:34,921 - INFO - ✅ Using existing Telethon session
+2025-10-07 13:52:59,385 - ERROR - Click error #column-center > div > div.sidebar-header > button.back-button: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("#column-center > div > div.sidebar-header > button.back-button") to be visible
+
+2025-10-07 13:53:11,547 - ERROR - Click error #column-center > div > div.sidebar-header > button.back-button: Page.wait_for_selector: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("#column-center > div > div.sidebar-header > button.back-button") to be visible
+
+2025-10-07 13:53:20,277 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-07 13:53:20,277 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!
+2025-10-07 16:06:18,811 - INFO - Connecting to 149.154.167.51:443/TcpFull...
+2025-10-07 16:06:18,854 - INFO - Connection to 149.154.167.51:443/TcpFull complete!
+2025-10-07 16:06:19,539 - INFO - ✅ Using existing Telethon session
+2025-10-07 16:06:41,243 - INFO - Disconnecting from 149.154.167.51:443/TcpFull...
+2025-10-07 16:06:41,244 - INFO - Disconnection from 149.154.167.51:443/TcpFull complete!

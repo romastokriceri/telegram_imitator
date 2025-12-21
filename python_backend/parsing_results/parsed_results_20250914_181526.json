@@ -1,0 +1,57 @@
+{
+  "parsed_at": "2025-09-14T18:15:26.591090",
+  "total_channels": 3,
+  "channels": [
+    {
+      "name": "SATOSHI SECRET9 425 subscribers",
+      "invite_links": [
+        {
+          "url": "t.me/satoshi_secret9_425_subscribers",
+          "subscribers_count": 100,
+          "subscribers": [
+            "user1",
+            "user2",
+            "user3"
+          ],
+          "timestamp": "2025-09-14T18:15:13.010771"
+        }
+      ],
+      "error": null,
+      "timestamp": "2025-09-14T18:15:08.694564"
+    },
+    {
+      "name": "ALT.KOД [Vladimyr]8 subscribers",
+      "invite_links": [
+        {
+          "url": "t.me/alt.koд_[vladimyr]8_subscribers",
+          "subscribers_count": 100,
+          "subscribers": [
+            "user1",
+            "user2",
+            "user3"
+          ],
+          "timestamp": "2025-09-14T18:15:18.191906"
+        }
+      ],
+      "error": null,
+      "timestamp": "2025-09-14T18:15:15.110800"
+    },
+    {
+      "name": "Kirill Volkov | TRADE6 334 subscribers",
+      "invite_links": [
+        {
+          "url": "t.me/kirill_volkov_|_trade6_334_subscribers",
+          "subscribers_count": 100,
+          "subscribers": [
+            "user1",
+            "user2",
+            "user3"
+          ],
+          "timestamp": "2025-09-14T18:15:23.342765"
+        }
+      ],
+      "error": null,
+      "timestamp": "2025-09-14T18:15:20.230666"
+    }
+  ]
+}

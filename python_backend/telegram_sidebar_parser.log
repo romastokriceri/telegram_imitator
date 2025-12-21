@@ -1,0 +1,31 @@
+2025-09-14 23:19:54,810 - INFO - 📢 Канал: Kirill Volkov | TRADE6 312 subscribers
+2025-09-14 23:19:54,817 - INFO - 🍔 Спроба відкриття бокового меню...
+2025-09-14 23:19:56,970 - INFO - ✅ Відкриття бокового меню
+2025-09-14 23:19:58,981 - INFO - ✏️ Спроба кліку на Edit...
+2025-09-14 23:20:06,999 - WARNING - ❌ Не вдалося Клік на Edit: Page.wait_for_selector: Timeout 8000ms exceeded.
+Call log:
+  - waiting for locator("#column-right > div > div > div.sidebar-header > div > div.transition-item.active > button") to be visible
+    20 × locator resolved to hidden <button class="btn-icon rp hide">…</button>
+
+2025-09-14 23:20:12,007 - WARNING - ❌ Не вдалося Клік на Edit (резервний): Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text(\"Edit\")") to be visible
+
+2025-09-14 23:20:17,013 - WARNING - ❌ Не вдалося Клік на Edit (резервний): Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("button:has-text(\"Редагувати\")") to be visible
+
+2025-09-14 23:20:22,028 - WARNING - ❌ Не вдалося Клік на Edit (резервний): Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator("div[data-action=\"edit\"]") to be visible
+
+2025-09-14 23:20:27,034 - WARNING - ❌ Не вдалося Клік на Edit (резервний): Page.wait_for_selector: Timeout 5000ms exceeded.
+Call log:
+  - waiting for locator(".edit-button") to be visible
+
+2025-09-14 23:20:27,035 - WARNING - ⚠️ Не вдалося знайти кнопку Edit після меню
+2025-09-14 23:20:30,196 - ERROR - Помилка парсингу каналу: ElementHandle.click: Element is not attached to the DOM
+Call log:
+  - attempting click action
+    - waiting for element to be visible, enabled and stable
+

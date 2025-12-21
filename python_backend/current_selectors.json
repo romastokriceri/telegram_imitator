@@ -1,0 +1,19 @@
+{
+    "selectors": {
+      "channel_item": ".row.no-wrap.row-with-padding.row-clickable.hover-effect.rp.chatlist-chat.chatlist-chat-bigger.row-big",
+      "channel_name": ".sidebar-header.topbar.has-avatar.is-pinned-message-shown .chat-info div",
+      "edit_button": "button:has-text(\"Edit\"), button:has-text(\"Редагувати\")",
+      "invite_links_button": "div:has-text(\"Invite links\"), div:has-text(\"Запросити посилання\")",
+      "invite_link_text": ".input-search",
+      "subscribers_count": "span:has-text(\"subscribers\"), span:has-text(\"підписників\")",
+      "subscriber_item": ".row.no-wrap.row-with-padding.row-clickable"
+    },
+    "updated_at": "2025-09-13T19:11:16.218256",
+    "config": {
+      "headless": false,
+      "timeout": 60000,
+      "max_channels": 3,
+      "auto_update_selectors": true,
+      "selector_update_interval": 2
+    }
+  }
