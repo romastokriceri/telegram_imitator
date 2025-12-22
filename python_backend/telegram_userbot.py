@@ -111,7 +111,7 @@ class TelegramUserbot:
         await self.sync_invite_links()
         
         # Simulate distribution
-        await self.simulate_invite_link_assignment()
+        # await self.simulate_invite_link_assignment()
         
         # Save admin channels
         await self.save_admin_channels()
