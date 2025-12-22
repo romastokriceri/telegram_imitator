@@ -1,8 +1,10 @@
 # parse_invite_users.py - Парсинг користувачів конкретних invite links
 import asyncio
 import sqlite3
-from datetime import datetime
 from telethon.tl.functions.messages import GetChatInviteImportersRequest
+from telethon.tl.types import InputUserEmpty
+from telethon.tl.types import InputChannel
+from datetime import datetime
 from telegram_userbot import TelegramUserbot
 from database_migration import migrate_database
 from config import *
@@ -57,11 +59,14 @@ async def parse_invite_link_users():
                 
                 # Отримуємо користувачів які приєдналися через це посилання
                 result = await userbot.client(GetChatInviteImportersRequest(
-                    peer=userbot.channel_entity,
+                    peer=InputChannel(
+                        channel_id=userbot.channel_entity.id,
+                        access_hash=userbot.channel_entity.access_hash
+                    ),
                     link=invite_hash,
                     limit=100,
-                    offset_date=None,
-                    offset_user=None
+                    offset_date=0,                # ← не забудьте виправити з None
+                    offset_user=InputUserEmpty()  # ← і це теж
                 ))
                 
                 users_found = len(result.importers)

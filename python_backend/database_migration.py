@@ -4,14 +4,63 @@ import sys
 import os
 from config import DATABASE_PATH
 
+# database_migration.py - на початку migrate_database() додай:
+
 def migrate_database():
-    """Database migration for admin support"""
     print("Database migration started...")
     
     try:
         conn = sqlite3.connect(DATABASE_PATH)
         cursor = conn.cursor()
         
+        # СПОЧАТКУ СТВОРИ ТАБЛИЦІ
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS users (
+                user_id INTEGER PRIMARY KEY,
+                username TEXT DEFAULT '',
+                first_name TEXT DEFAULT '',
+                last_name TEXT DEFAULT '',
+                phone TEXT DEFAULT '',
+                join_date TEXT NOT NULL,
+                last_seen TEXT DEFAULT '',
+                avatar_path TEXT DEFAULT '',
+                is_premium INTEGER DEFAULT 0,
+                is_bot INTEGER DEFAULT 0,
+                invite_link TEXT DEFAULT '',
+                is_admin INTEGER DEFAULT 0,
+                channel_id INTEGER
+            )
+        ''')
+        
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS invite_links (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                link TEXT UNIQUE NOT NULL,
+                title TEXT DEFAULT '',
+                usage_count INTEGER DEFAULT 0,
+                usage_limit INTEGER DEFAULT 0,
+                created_date TEXT NOT NULL,
+                expire_date TEXT,
+                is_active INTEGER DEFAULT 1,
+                creator_user_id INTEGER,
+                users_in_db INTEGER DEFAULT 0,
+                channel_id INTEGER
+            )
+        ''')
+        
+        cursor.execute('''
+            CREATE TABLE IF NOT EXISTS channels (
+                id INTEGER PRIMARY KEY,
+                title TEXT NOT NULL,
+                username TEXT,
+                participants_count INTEGER DEFAULT 0,
+                is_private INTEGER DEFAULT 1,
+                is_admin INTEGER DEFAULT 0,
+                is_creator INTEGER DEFAULT 0,
+                sync_date TEXT NOT NULL
+            )
+        ''')
+            
         # Check if creator_user_id column exists
         cursor.execute("PRAGMA table_info(invite_links)")
         columns = [column[1] for column in cursor.fetchall()]
