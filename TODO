@@ -4,3 +4,5 @@ https://grok.com/c/24c3e585-b5e3-4dfc-bec0-145d01d68d48?rid=7abb5685-7591-4573-9
 Still have a problem with ❌ Загальна помилка: Invalid object ID for a chat. Make sure to pass the right types, for instance making sure that the request is designed for chats (not channels/megagroups) or otherwise look for a different one more suited\nAn example working with a megagroup and AddChatUserRequest, it will fail because megagroups are channels. Use InviteToChannelRequest instead (caused by GetChatsRequest)
 
 python parse_invite_users.py
+
+When backend is done try to build app for ios with flutter and start it

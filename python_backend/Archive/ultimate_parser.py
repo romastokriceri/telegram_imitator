@@ -15,6 +15,35 @@ from telethon.tl.types import InputPeerEmpty, ChannelParticipantAdmin, ChannelPa
 import colorama
 from colorama import Fore, Style
 from config import API_ID, API_HASH, PHONE
+@dataclass
+class Subscriber:
+    username: str
+    name: str
+    join_date: str = ""
+
+@dataclass
+class InviteLink:
+    url: str
+    subscribers_count: int
+    subscribers: List[Subscriber]
+@dataclass
+class ChannelData:
+    name: str
+    username: Optional[str]
+    total_subscribers: int
+    invite_links: List[InviteLink]
+    admin_rights: Optional[str] = None
+    error: Optional[str] = None
+    timestamp: str = ""
+
+
+# Збільш таймаути та зроби більш повільний парсинг
+DELAYS = {
+    'after_click': 3,        # замість 1
+    'after_navigation': 5,   # замість 2
+    'between_users': 0.5,    # новий
+    'page_load': 10          # новий
+}
 
 colorama.init()
 
@@ -28,27 +57,6 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-@dataclass
-class Subscriber:
-    username: str
-    name: str
-    join_date: str = ""
-
-@dataclass
-class InviteLink:
-    url: str
-    subscribers_count: int
-    subscribers: List[Subscriber]
-
-@dataclass
-class ChannelData:
-    name: str
-    username: Optional[str]
-    total_subscribers: int
-    invite_links: List[InviteLink]
-    admin_rights: Optional[str] = None
-    error: Optional[str] = None
-    timestamp: str = ""
 
 class RealTimeConsole:
     def __init__(self):
@@ -104,6 +112,7 @@ class RealTimeConsole:
             return self.command_queue.get_nowait()
         except queue.Empty:
             return None
+
 
 class TelegramAdminParser:
     SELECTORS = {
@@ -225,23 +234,39 @@ class TelegramAdminParser:
             return False
 
     async def _handle_click_command(self, selector: str):
-        for attempt in range(2):
+        for attempt in range(3):  # 3 спроби замість 2
             try:
                 print(f"{Fore.YELLOW}🖱️ Clicking: {selector} (Attempt {attempt + 1}){Style.RESET_ALL}")
-                element = await self.page.wait_for_selector(selector, timeout=10000, state='visible')
+
+                # Чекаємо елемент довше
+                element = await self.page.wait_for_selector(
+                    selector,
+                    timeout=15000,  # було 10000
+                    state='visible'
+                )
+
                 if element:
+                    # Скролимо до елемента перед кліком
+                    await element.scroll_into_view_if_needed()
+                    await asyncio.sleep(0.5)
+
                     await element.click()
                     print(f"{Fore.GREEN}✅ Clicked: {selector}{Style.RESET_ALL}")
-                    await self.wait_with_command_check(1)
+
+                    # Більша затримка після кліка
+                    await self.wait_with_command_check(DELAYS['after_click'])
                     return True
                 else:
                     print(f"{Fore.RED}❌ Element not found: {selector}{Style.RESET_ALL}")
+
             except Exception as e:
                 print(f"{Fore.RED}❌ Failed to click {selector}: {e}{Style.RESET_ALL}")
                 logger.error(f"Click error {selector}: {e}")
-            if attempt == 0:
-                await self.wait_with_command_check(2)
-        print(f"{Fore.RED}❌ Failed to click {selector} after 2 attempts{Style.RESET_ALL}")
+
+            if attempt < 2:
+                await self.wait_with_command_check(DELAYS['after_navigation'])
+
+        print(f"{Fore.RED}❌ Failed after 3 attempts{Style.RESET_ALL}")
         return False
 
     async def _handle_find_command(self, selector: str):
@@ -457,76 +482,113 @@ class TelegramAdminParser:
             timestamp=datetime.now().isoformat()
         )
         try:
+            print(f"{Fore.CYAN}🔍 Starting to parse channel: {channel['title']}{Style.RESET_ALL}")
+
+            # Click on channel name to open it
             for selector in self.SELECTORS['channel_name']:
                 if await self._handle_click_command(selector):
+                    print(f"{Fore.GREEN}✅ Opened channel: {channel['title']}{Style.RESET_ALL}")
                     break
+            else:
+                print(f"{Fore.RED}❌ Could not open channel: {channel['title']}{Style.RESET_ALL}")
+                return
             if self.paused or self.should_exit:
                 return
 
+            # Click edit button
             for selector in self.SELECTORS['edit_button']:
                 if await self._handle_click_command(selector):
+                    print(f"{Fore.GREEN}✅ Opened edit menu{Style.RESET_ALL}")
                     break
+            else:
+                print(f"{Fore.RED}❌ Could not open edit menu{Style.RESET_ALL}")
+                return
             if self.paused or self.should_exit:
                 return
 
+            # Click invite links button
             for selector in self.SELECTORS['invite_links_button']:
                 if await self._handle_click_command(selector):
+                    print(f"{Fore.GREEN}✅ Opened invite links section{Style.RESET_ALL}")
                     break
+            else:
+                print(f"{Fore.RED}❌ Could not open invite links section{Style.RESET_ALL}")
+                return
             if self.paused or self.should_exit:
                 return
 
+            # Find all joined links
             joined_links = await self.page.query_selector_all(self.SELECTORS['joined_links'][0])
+            print(f"{Fore.CYAN}📎 Found {len(joined_links)} joined links{Style.RESET_ALL}")
+
             invite_links = []
-            for link in joined_links:
+            for idx, link in enumerate(joined_links):
                 try:
+                    print(f"{Fore.CYAN}📎 Processing link {idx + 1}/{len(joined_links)}{Style.RESET_ALL}")
+
                     joined_text = await link.text_content()
                     if "joined" in joined_text.lower():
+                        print(f"{Fore.GREEN}✅ Clicking on joined link{Style.RESET_ALL}")
                         await link.click()
-                        await self.wait_with_command_check(1)
+                        await self.wait_with_command_check(DELAYS['after_click'])
 
+                        # Get joined count
                         joined_count = 0
                         for selector in self.SELECTORS['joined_count']:
                             element = await self.page.query_selector(selector)
                             if element:
                                 text = await element.text_content()
+                                print(f"{Fore.YELLOW}📊 Raw count text: '{text}'{Style.RESET_ALL}")
                                 try:
                                     joined_count = int(text.split()[0])
+                                    print(f"{Fore.GREEN}✅ Parsed count: {joined_count}{Style.RESET_ALL}")
                                     break
                                 except ValueError:
                                     continue
 
+                        # Get link name
                         link_name = ""
                         for selector in self.SELECTORS['link_name']:
                             element = await self.page.query_selector(selector)
                             if element:
                                 link_name = (await element.text_content() or "").strip()
+                                print(f"{Fore.GREEN}🔗 Link URL: {link_name}{Style.RESET_ALL}")
                                 break
 
+                        # Get users
                         users = []
                         user_elements = await self.page.query_selector_all(self.SELECTORS['users'][0])
+                        print(f"{Fore.CYAN}👥 Found {len(user_elements)} user elements{Style.RESET_ALL}")
+
                         for user_elem in user_elements:
                             username = await user_elem.get_attribute('data-username') or ""
                             name = (await user_elem.text_content() or "").strip()
                             users.append(Subscriber(username=username, name=name))
+                            print(f"  👤 User: {name} (@{username})")
 
                         invite_links.append(InviteLink(url=link_name, subscribers_count=joined_count, subscribers=users))
+                        print(f"{Fore.GREEN}✅ Added invite link: {link_name} with {joined_count} subscribers{Style.RESET_ALL}")
 
+                        # Go back to links list
                         for selector in self.SELECTORS['back_link']:
                             if await self._handle_click_command(selector):
+                                print(f"{Fore.GREEN}✅ Returned to links list{Style.RESET_ALL}")
                                 break
                 except Exception as e:
-                    print(f"{Fore.RED}❌ Error processing invite link: {e}{Style.RESET_ALL}")
-                    logger.error(f"Error processing invite link: {e}")
+                    print(f"{Fore.RED}❌ Error processing invite link {idx + 1}: {e}{Style.RESET_ALL}")
+                    logger.error(f"Error processing invite link {idx + 1}: {e}")
 
             channel_data.invite_links = invite_links
             print(f"{Fore.GREEN}✅ Parsed channel {channel['title']}: {len(invite_links)} invite links{Style.RESET_ALL}")
             for link in invite_links:
-                print(f"  Link: {link.url}, Joined: {link.subscribers_count}, Users: {len(link.subscribers)}")
+                print(f"  🔗 Link: {link.url}, Joined: {link.subscribers_count}, Users: {len(link.subscribers)}")
 
+            # Go back to invites section
             for selector in self.SELECTORS['back_invites']:
                 if await self._handle_click_command(selector):
                     break
 
+            # Go back to edit menu
             for selector in self.SELECTORS['back_edit']:
                 if await self._handle_click_command(selector):
                     break
@@ -643,6 +705,7 @@ class TelegramAdminParser:
         if not self.should_exit:
             await self.save_results()
 
+
 async def main():
     import argparse
     arg_parser = argparse.ArgumentParser(description='Telegram admin channel parser')
@@ -659,6 +722,7 @@ async def main():
         print(f"{Fore.YELLOW}⚠️ Interrupted by user{Style.RESET_ALL}")
     except Exception as e:
         print(f"{Fore.RED}❌ Unexpected error: {e}{Style.RESET_ALL}")
+
 
 if __name__ == "__main__":
     asyncio.run(main())
