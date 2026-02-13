@@ -1,17 +1,17 @@
-# config.py - Конфігурація Telegram API
+﻿# config.py - РљРѕРЅС„С–РіСѓСЂР°С†С–СЏ Telegram API
 import os
 
-# Telegram API credentials (отримати на my.telegram.org)
-API_ID = os.getenv('TELEGRAM_API_ID', '22584852')
+# Telegram API credentials (РѕС‚СЂРёРјР°С‚Рё РЅР° my.telegram.org)
+API_ID = int(os.getenv('TELEGRAM_API_ID', '22584852'))
 API_HASH = os.getenv('TELEGRAM_API_HASH', '30e30d49693268fa4b12d5826365bb99')
 PHONE = os.getenv('TELEGRAM_PHONE', '+380994392876')
 
-# Канал для моніторингу
+# РљР°РЅР°Р» РґР»СЏ РјРѕРЅС–С‚РѕСЂРёРЅРіСѓ
 CHANNEL_USERNAME = os.getenv('CHANNEL_USERNAME', '')
 CHANNEL_ID = -2797005982
-# -1003069516237  # Буде автоматично визначено
+# -1003069516237  # Р‘СѓРґРµ Р°РІС‚РѕРјР°С‚РёС‡РЅРѕ РІРёР·РЅР°С‡РµРЅРѕ
 
-# Bot token (опціонально)
+# Bot token (РѕРїС†С–РѕРЅР°Р»СЊРЅРѕ)
 BOT_TOKEN = os.getenv('BOT_TOKEN', '')
 
 # Database

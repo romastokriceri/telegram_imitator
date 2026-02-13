@@ -1,53 +1,119 @@
-# Telegram Channel Analytics
+﻿# Telegram Channel Analytics
 
-Система для моніторингу та аналітики Telegram каналів з відслідковуванням запрошувальних посилань.
+A system for monitoring Telegram channels, syncing invite links, and providing analytics via a Flask API + Flutter app.
 
-## 🚀 Швидкий старт
+## Overview
 
-### 1. Налаштування Python Backend
+This project includes:
+- Python backend for Telegram data collection and sync
+- Flask REST API for analytics endpoints
+- Flutter desktop/mobile client
+- SQLite storage for users, channels, and invite links
+
+## Main Backend Components
+
+Core backend files:
+- `python_backend/config.py` - Telegram/API configuration
+- `python_backend/database_migration.py` - DB schema and migrations
+- `python_backend/telegram_userbot.py` - real-time Telegram monitoring
+- `python_backend/telegram_sync.py` - sync channels/invite links
+- `python_backend/flask_api.py` - REST API
+- `python_backend/admin_log_parser.py` - unified admin logs/importers utility
+- `run.py` - main launcher for backend + UI orchestration
+
+## Quick Start
+
+### 1. Install backend dependencies
 ```bash
 cd python_backend
 pip install -r requirements.txt
 ```
 
-### 2. Конфігурація
-Відредагуйте `python_backend/config.py`:
-- `API_ID` та `API_HASH` - отримати на https://my.telegram.org
-- `PHONE` - ваш номер телефону
-- `CHANNEL_USERNAME` - ваш канал (@example_channel)
+### 2. Configure Telegram credentials
+Update `python_backend/config.py`:
+- `API_ID` and `API_HASH` from https://my.telegram.org
+- `PHONE` with your Telegram account number
+- Optional: `CHANNEL_ID` / `CHANNEL_USERNAME`
 
-### 3. Запуск
+### 3. Prepare database
 ```bash
 cd python_backend
+python database_migration.py
+```
+
+### 4. Run the system
+From repository root:
+```bash
 python run.py
 ```
 
-### 4. Flutter додаток
+Alternative (backend only):
+```bash
+cd python_backend
+python flask_api.py
+python telegram_userbot.py
+```
+
+### 5. Run Flutter app (optional)
 ```bash
 cd flutter_app
 flutter pub get
 flutter run
 ```
 
-## 📱 Функції
-- ✅ Real-time моніторинг нових підписників
-- ✅ Відслідковування запрошувальних посилань
-- ✅ Завантаження аватарок
-- ✅ REST API для Flutter
-- ✅ SQLite база даних
-- ✅ Експорт аналітики
+## Backend Features
 
-## 🔧 Структура проєкту
+- Real-time new member tracking
+- Invite-link synchronization and usage analytics
+- Admin/channel data sync
+- Avatars storage
+- REST API for frontend
+- JSON export endpoints
+
+## API (high-level)
+
+Common endpoints:
+- `GET /api/status`
+- `GET /api/users`
+- `GET /api/admins`
+- `GET /api/channels`
+- `GET /api/invite-links`
+- `GET /api/analytics`
+- `POST /api/sync-telegram`
+
+## Admin Event Logs Utility
+
+Unified utility file:
+- `python_backend/admin_log_parser.py`
+
+Subcommands:
+1. `channels` - list channels/groups where account has admin/creator rights
+2. `event-logs` - parse Admin Log via MTProto (`GetAdminLogRequest`)
+3. `importers` - parse users by invite links (`GetChatInviteImportersRequest`)
+4. `full` - run `event-logs` and `importers` sequentially
+
+Usage:
+```bash
+cd python_backend
+
+# List admin channels
+python admin_log_parser.py channels
+
+# Parse Admin Log for last 48 hours
+python admin_log_parser.py event-logs --hours 48
+
+# Parse invite importers
+python admin_log_parser.py importers
+
+# Recommended full mode
+python admin_log_parser.py full --hours 48
+
+# Single channel example
+python admin_log_parser.py full --channel -1001234567890 --hours 72
 ```
-├── python_backend/          # Python userbot + API
-│   ├── config.py           # Конфігурація
-│   ├── telegram_userbot.py # Real-time моніторинг
-│   ├── flask_api.py        # REST API
-│   ├── database_init.py    # База даних
-│   └── run.py             # Запуск системи
-└── flutter_app/           # Flutter UI
-    ├── lib/models/        # Моделі даних
-    ├── lib/services/      # HTTP сервіси
-    ├── lib/screens/       # Екрани
-    └── lib/widgets/       # Віджети
-```
+
+## Notes
+
+- Use channel IDs in `-100...` format for channels/supergroups.
+- Your account must have admin rights for Admin Log and invite-related operations.
+- Session files, logs, browser profiles, and generated avatars are runtime artifacts and should not be treated as core source files.

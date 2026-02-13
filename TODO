@@ -6,3 +6,34 @@ Still have a problem with ❌ Загальна помилка: Invalid object ID
 python parse_invite_users.py
 
 When backend is done try to build app for ios with flutter and start it
+
+database_migration.py Файл має проблеми: створює тестових адмінів з фейковими ID (1, 2, 3) замість реальних Telegram ID, і є незавершений коментар на початку. Треба видалити тестових адмінів і додати міграцію для колонки channel_id яка оголошена але не перевіряється на існування.
+
+fixed_ultimateparser.py Це не помилки, а trade-offs:
+
+❗ Парсинг не повністю автоматичний
+👉 але стабільний
+
+❗ Орієнтація на 1 канал за раз
+👉 але без UI-зламу
+
+❗ Потрібен telegram_sync.py перед запуском
+👉 але це нормально для userbot
+
+combined_зфкіук - сміття
+
+full__monitoring
+
+Залишити full_monitoring_system як основу
+
+Викинути Selenium
+
+Використовувати:
+
+GetExportedChatInvitesRequest
+
+usage_count delta
+
+time-correlation
+
+combined_parser → тільки emergency tool
