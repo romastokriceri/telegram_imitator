@@ -1,4 +1,4 @@
-# flask_api.py - REST API with admin support
+﻿# flask_api.py - REST API with admin support
 from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 import sqlite3
@@ -9,14 +9,15 @@ from datetime import datetime
 # Import config with fallback
 try:
     from config import *
-    # Ð¯ÐºÑ‰Ð¾ BOT_USER_ID tuple - Ñ€Ð¾Ð·Ð¿Ð°ÐºÑƒÑ”Ð¼Ð¾
+    # ГђВЇГђВєГ‘вЂ°ГђВѕ BOT_USER_ID tuple - Г‘в‚¬ГђВѕГђВ·ГђВїГђВ°ГђВєГ‘Ж’Г‘вЂќГђВјГђВѕ
     ACTUAL_BOT_USER_ID = BOT_USER_ID[0] if isinstance(BOT_USER_ID, tuple) else BOT_USER_ID
 except ImportError:
     # Fallback config if config.py doesn't exist
     DATABASE_PATH = 'analytics.db'
     FLASK_HOST = '127.0.0.1'
     FLASK_PORT = 8000
-    FLASK_DEBUG = True
+    FLASK_DEBUG = False
+    FLASK_USE_RELOADER = False
     AVATARS_PATH = 'static/avatars'
     ACTUAL_BOT_USER_ID = 7676349613  # Fallback
 
@@ -81,7 +82,24 @@ def get_db_connection():
     conn.row_factory = sqlite3.Row
     return conn
 
-# В flask_api.py додай endpoint:
+
+def get_current_bot_user_id():
+    """Resolve current account id used for invite-links filtering."""
+    try:
+        if os.path.exists('bot_user_id.txt'):
+            with open('bot_user_id.txt', 'r', encoding='utf-8') as f:
+                value = f.read().strip()
+                if value:
+                    return int(value)
+    except Exception:
+        pass
+
+    try:
+        return int(ACTUAL_BOT_USER_ID)
+    except Exception:
+        return None
+
+# Р’ flask_api.py РґРѕРґР°Р№ endpoint:
 @app.route('/api/sync-telegram', methods=['POST'])
 def sync_telegram():
     try:
@@ -100,13 +118,24 @@ def get_users():
         
         limit = request.args.get('limit', 100, type=int)
         invite_link = request.args.get('invite_link')
-        
-        query = "SELECT * FROM users ORDER BY join_date DESC"
+        channel_id = request.args.get('channel_id', type=int)
+
+        query = "SELECT * FROM users"
         params = []
-        
+        filters = []
+
         if invite_link:
-            query = "SELECT * FROM users WHERE invite_link = ? ORDER BY join_date DESC"
-            params = [invite_link]
+            filters.append("invite_link = ?")
+            params.append(invite_link)
+
+        if channel_id is not None:
+            filters.append("channel_id = ?")
+            params.append(channel_id)
+
+        if filters:
+            query += " WHERE " + " AND ".join(filters)
+
+        query += " ORDER BY join_date DESC"
         
         if limit:
             query += " LIMIT ?"
@@ -122,11 +151,13 @@ def get_users():
                 'name': f"{user['first_name'] or ''} {user['last_name'] or ''}".strip(),
                 'username': user['username'] or '',
                 'joinDate': user['join_date'] or '',
+                'lastSeen': user['last_seen'] or '',
                 'avatarPath': user['avatar_path'],
                 'isPremium': bool(user['is_premium']),
                 'isBot': bool(user['is_bot']),
                 'isAdmin': bool(user['is_admin'] if 'is_admin' in user.keys() else 0),
-                'inviteLink': user['invite_link'] or ''
+                'inviteLink': user['invite_link'] or '',
+                'channelId': user['channel_id'] if 'channel_id' in user.keys() else None
             })
         
         conn.close()
@@ -179,12 +210,12 @@ def get_admins():
 
 @app.route('/api/channels', methods=['GET'])
 def get_channels():
-    """Отримання каналів де бот адмін"""
+    """РћС‚СЂРёРјР°РЅРЅСЏ РєР°РЅР°Р»С–РІ РґРµ Р±РѕС‚ Р°РґРјС–РЅ"""
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
         
-        # Перевіряємо чи існує таблиця channels
+        # РџРµСЂРµРІС–СЂСЏС”РјРѕ С‡Рё С–СЃРЅСѓС” С‚Р°Р±Р»РёС†СЏ channels
         cursor.execute("SELECT name FROM sqlite_master WHERE type='table' AND name='channels'")
         table_exists = cursor.fetchone()
         
@@ -195,11 +226,11 @@ def get_channels():
                 'channels': []
             })
         
-        # Перевіряємо структуру таблиці
+        # РџРµСЂРµРІС–СЂСЏС”РјРѕ СЃС‚СЂСѓРєС‚СѓСЂСѓ С‚Р°Р±Р»РёС†С–
         cursor.execute("PRAGMA table_info(channels)")
         columns = [row[1] for row in cursor.fetchall()]
         
-        # Використовуємо правильні назви колонок
+        # Р’РёРєРѕСЂРёСЃС‚РѕРІСѓС”РјРѕ РїСЂР°РІРёР»СЊРЅС– РЅР°Р·РІРё РєРѕР»РѕРЅРѕРє
         if 'title' in columns:
             cursor.execute('SELECT * FROM channels WHERE is_admin = 1 OR is_creator = 1 ORDER BY title')
         else:
@@ -209,7 +240,7 @@ def get_channels():
         
         channels_list = []
         for channel in channels:
-            # ВИПРАВЛЕННЯ: використовуй dict() замість .get()
+            # Р’РРџР РђР’Р›Р•РќРќРЇ: РІРёРєРѕСЂРёСЃС‚РѕРІСѓР№ dict() Р·Р°РјС–СЃС‚СЊ .get()
             channel_dict = dict(channel)
             channels_list.append({
                 'id': channel_dict['id'],
@@ -236,56 +267,55 @@ def get_channels():
 def get_invite_links():
     """Get invite links with admin info"""
     try:
-        # ÐŸÐ¾Ð»ÑƒÑ‡Ð°ÐµÐ¼ ID Ð±Ð¾Ñ‚Ð° Ð¸Ð· config
-        try:
-            from config import BOT_USER_ID
-            bot_id = BOT_USER_ID
-        except ImportError:
-            bot_id = None
-        
+        bot_id = get_current_bot_user_id()
+        channel_id = request.args.get('channel_id', type=int)
+
         conn = get_db_connection()
         cursor = conn.cursor()
-        
-        # Ð¤Ð¸Ð»ÑŒÑ‚Ñ€ÑƒÐµÐ¼ Ñ‚Ð¾Ð»ÑŒÐºÐ¾ ÑÑÑ‹Ð»ÐºÐ¸ ÑÐ¾Ð·Ð´Ð°Ð½Ð½Ñ‹Ðµ Ð±Ð¾Ñ‚Ð¾Ð¼
-        if bot_id:
-            query = '''
-                SELECT il.link, il.title, il.usage_count, il.usage_limit,
-                       il.created_date, il.is_active, il.expire_date, il.creator_user_id,
-                       u.first_name as creator_first_name, u.last_name as creator_last_name,
-                       u.username as creator_username, u.avatar_path as creator_avatar,
-                       COUNT(users.user_id) as users_in_db
-                FROM invite_links il
-                LEFT JOIN users u ON il.creator_user_id = u.user_id
-                LEFT JOIN users users ON il.link = users.invite_link
-                WHERE il.creator_user_id = ?
-                GROUP BY il.link, il.title, il.usage_count, il.usage_limit,
-                         il.created_date, il.is_active, il.expire_date, il.creator_user_id,
-                         u.first_name, u.last_name, u.username, u.avatar_path
-                ORDER BY il.created_date DESC
-            '''
-            cursor.execute(query, (bot_id,))
-        else:
-            cursor.execute('''
-                SELECT il.link, il.title, il.usage_count, il.usage_limit,
-                       il.created_date, il.is_active, il.expire_date, il.creator_user_id,
-                       u.first_name as creator_first_name, u.last_name as creator_last_name,
-                       u.username as creator_username, u.avatar_path as creator_avatar,
-                       COUNT(users.user_id) as users_in_db
-                FROM invite_links il
-                LEFT JOIN users u ON il.creator_user_id = u.user_id
-                LEFT JOIN users users ON il.link = users.invite_link
-                GROUP BY il.link, il.title, il.usage_count, il.usage_limit,
-                         il.created_date, il.is_active, il.expire_date, il.creator_user_id,
-                         u.first_name, u.last_name, u.username, u.avatar_path
-                ORDER BY il.created_date DESC
-            ''')
-        
+
+        query = '''
+            SELECT il.link, il.title, il.usage_count, il.usage_limit,
+                   il.created_date, il.is_active, il.expire_date, il.creator_user_id,
+                   il.channel_id, ch.title as channel_title,
+                   u.first_name as creator_first_name, u.last_name as creator_last_name,
+                   u.username as creator_username, u.avatar_path as creator_avatar,
+                   COUNT(users.user_id) as users_in_db
+            FROM invite_links il
+            LEFT JOIN users u ON il.creator_user_id = u.user_id
+            LEFT JOIN users users ON il.link = users.invite_link
+            LEFT JOIN channels ch ON il.channel_id = ch.id
+        '''
+
+        params = []
+        filters = []
+
+        if bot_id is not None:
+            filters.append("il.creator_user_id = ?")
+            params.append(bot_id)
+
+        if channel_id is not None:
+            filters.append("il.channel_id = ?")
+            params.append(channel_id)
+
+        if filters:
+            query += " WHERE " + " AND ".join(filters)
+
+        query += '''
+            GROUP BY il.link, il.title, il.usage_count, il.usage_limit,
+                     il.created_date, il.is_active, il.expire_date, il.creator_user_id,
+                     il.channel_id, ch.title,
+                     u.first_name, u.last_name, u.username, u.avatar_path
+            ORDER BY il.created_date DESC
+        '''
+
+        cursor.execute(query, params)
+
         links = []
         for row in cursor.fetchall():
             creator_name = f"{row['creator_first_name'] or ''} {row['creator_last_name'] or ''}".strip()
             if not creator_name and row['creator_username']:
                 creator_name = row['creator_username']
-            
+
             link = {
                 'link': row['link'],
                 'title': row['title'],
@@ -298,18 +328,20 @@ def get_invite_links():
                 'creatorId': row['creator_user_id'],
                 'creatorName': creator_name or 'Unknown',
                 'creatorUsername': row['creator_username'] or '',
-                'creatorAvatar': row['creator_avatar']
+                'creatorAvatar': row['creator_avatar'],
+                'channelId': row['channel_id'],
+                'channelTitle': row['channel_title'] or ''
             }
             links.append(link)
-        
+
         conn.close()
-        
+
         return jsonify({
             'success': True,
             'count': len(links),
             'links': links
         })
-        
+
     except Exception as e:
         return jsonify({
             'success': False,
@@ -473,4 +505,10 @@ if __name__ == '__main__':
     print("   GET /api/avatars/<filename>")
     print("   GET /api/export")
     
-    app.run(host=FLASK_HOST, port=FLASK_PORT, debug=FLASK_DEBUG)
+    app.run(
+        host=FLASK_HOST,
+        port=FLASK_PORT,
+        debug=FLASK_DEBUG,
+        use_reloader=FLASK_USE_RELOADER
+    )
+

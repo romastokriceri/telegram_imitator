@@ -73,23 +73,43 @@ class TelegramUserbot:
     async def start(self):
         """Start userbot"""
         print("Starting Telegram userbot...")
-        
-        await self.client.start(phone=lambda: PHONE)
-        print("Authorization successful")
+
+        if BOT_TOKEN:
+            await self.client.start(bot_token=BOT_TOKEN)
+            print("Authorization successful (bot token)")
+        else:
+            await self.client.start(phone=lambda: PHONE)
+            print("Authorization successful (phone session)")
         
         # Get and save bot user ID
         await self.save_bot_user_id()
         
         # Get channel
         try:
-            channel_identifier = CHANNEL_ID if CHANNEL_ID else CHANNEL_USERNAME
-            if not channel_identifier:
+            channel_candidates = []
+            if CHANNEL_USERNAME:
+                channel_candidates.append(CHANNEL_USERNAME)
+            if CHANNEL_ID:
+                channel_candidates.append(CHANNEL_ID)
+
+            if not channel_candidates:
                 print("No channel specified in config!")
                 return
-                
-            self.channel_entity = await self.client.get_entity(channel_identifier)
-            channel_name = getattr(self.channel_entity, 'title', str(channel_identifier))
-            print(f"Channel: {channel_name} (ID: {self.channel_entity.id})")
+
+            last_error = None
+            for channel_identifier in channel_candidates:
+                try:
+                    self.channel_entity = await self.client.get_entity(channel_identifier)
+                    channel_name = getattr(self.channel_entity, 'title', str(channel_identifier))
+                    print(f"Channel: {channel_name} (ID: {self.channel_entity.id})")
+                    print(f"Entity type: {type(self.channel_entity)}")
+                    break
+                except Exception as e:
+                    last_error = e
+                    print(f"Failed to resolve channel by '{channel_identifier}': {e}")
+
+            if self.channel_entity is None:
+                raise last_error if last_error else RuntimeError("Could not resolve channel entity")
         except Exception as e:
             print(f"Channel error: {e}")
             return
@@ -335,12 +355,17 @@ class TelegramUserbot:
                     exists = cursor.fetchone()
                     
                     if exists:
-                        # Update existing (only avatar and last_seen)
+                        # Update existing profile data, but keep existing invite_link mapping
                         cursor.execute('''
                             UPDATE users 
-                            SET avatar_path = ?, last_seen = ?, is_premium = ?
+                            SET username = ?, first_name = ?, last_name = ?, phone = ?,
+                                avatar_path = ?, last_seen = ?, is_premium = ?, is_bot = ?
                             WHERE user_id = ?
-                        ''', (member['avatar_path'], member['last_seen'], member['is_premium'], member['user_id']))
+                        ''', (
+                            member['username'], member['first_name'], member['last_name'], member['phone'],
+                            member['avatar_path'], member['last_seen'], member['is_premium'],
+                            member['is_bot'], member['user_id']
+                        ))
                     else:
                         # Add new
                         cursor.execute('''

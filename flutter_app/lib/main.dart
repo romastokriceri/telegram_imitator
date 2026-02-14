@@ -1,4 +1,4 @@
-// main.dart
+﻿// main.dart
 import 'package:flutter/material.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/services.dart';
@@ -7,7 +7,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 
-// Новий клас батареї з Cupertino Icons
+// РќРѕРІРёР№ РєР»Р°СЃ Р±Р°С‚Р°СЂРµС— Р· Cupertino Icons
 class BatteryIcon extends StatelessWidget {
   final double charge; // 0.0 - 1.0
   final bool isCharging;
@@ -56,6 +56,8 @@ class InviteLink {
   final String creatorName;
   final String creatorUsername;
   final String? creatorAvatar;
+  final int? channelId;
+  final String channelTitle;
 
   InviteLink({
     required this.link,
@@ -70,6 +72,8 @@ class InviteLink {
     required this.creatorName,
     required this.creatorUsername,
     this.creatorAvatar,
+    this.channelId,
+    required this.channelTitle,
   });
 
   factory InviteLink.fromJson(Map<String, dynamic> json) {
@@ -86,14 +90,17 @@ class InviteLink {
       creatorName: json['creatorName'] ?? 'Unknown',
       creatorUsername: json['creatorUsername'] ?? '',
       creatorAvatar: json['creatorAvatar'],
+      channelId: json['channelId'],
+      channelTitle: json['channelTitle'] ?? '',
     );
   }
 
   String get displayTitle {
-    return title.isNotEmpty ? title : 'Для друзей';
+    return title.isNotEmpty ? title : 'Р”Р»СЏ РґСЂСѓР·РµР№';
   }
 
   String get channelName {
+    if (channelTitle.isNotEmpty) return channelTitle;
     return displayTitle;
   }
 
@@ -255,7 +262,7 @@ class User {
 
   String get displayLastSeen {
     if (lastSeen == null || lastSeen!.isEmpty) {
-      return "был(а) недавно";
+      return "Р±С‹Р»(Р°) РЅРµРґР°РІРЅРѕ";
     }
     
     try {
@@ -264,20 +271,20 @@ class User {
       final difference = now.difference(lastSeenDate);
       
       if (difference.inMinutes < 5) {
-        return "в сети";
+        return "РІ СЃРµС‚Рё";
       } else if (difference.inMinutes < 60) {
-        return "был(а) ${difference.inMinutes} мин назад";
+        return "Р±С‹Р»(Р°) ${difference.inMinutes} РјРёРЅ РЅР°Р·Р°Рґ";
       } else if (difference.inHours < 24) {
-        return "был(а) ${difference.inHours} часов назад";
+        return "Р±С‹Р»(Р°) ${difference.inHours} С‡Р°СЃРѕРІ РЅР°Р·Р°Рґ";
       } else {
         final months = [
-          'янв', 'фев', 'мар', 'апр', 'май', 'июн',
-          'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+          'СЏРЅРІ', 'С„РµРІ', 'РјР°СЂ', 'Р°РїСЂ', 'РјР°Р№', 'РёСЋРЅ',
+          'РёСЋР»', 'Р°РІРі', 'СЃРµРЅ', 'РѕРєС‚', 'РЅРѕСЏ', 'РґРµРє'
         ];
-        return "был(а) ${lastSeenDate.day} ${months[lastSeenDate.month - 1]}";
+        return "Р±С‹Р»(Р°) ${lastSeenDate.day} ${months[lastSeenDate.month - 1]}";
       }
     } catch (e) {
-      return "был(а) недавно";
+      return "Р±С‹Р»(Р°) РЅРµРґР°РІРЅРѕ";
     }
   }
 }
@@ -321,9 +328,14 @@ class TelegramApiService {
     }
   }
 
-  static Future<List<InviteLink>> getInviteLinks() async {
+  static Future<List<InviteLink>> getInviteLinks({int? channelId}) async {
     try {
-      final response = await http.get(Uri.parse('$baseUrl/invite-links'));
+      String url = '$baseUrl/invite-links';
+      if (channelId != null) {
+        url += '?channel_id=$channelId';
+      }
+
+      final response = await http.get(Uri.parse(url));
       
       if (response.statusCode == 200) {
         final data = json.decode(response.body);
@@ -340,11 +352,14 @@ class TelegramApiService {
     }
   }
 
-  static Future<List<User>> getChannelUsers({String? inviteLink, int limit = 100}) async {
+  static Future<List<User>> getChannelUsers({String? inviteLink, int? channelId, int limit = 100}) async {
     try {
       String url = '$baseUrl/users?limit=$limit';
       if (inviteLink != null && inviteLink.isNotEmpty) {
         url += '&invite_link=${Uri.encodeComponent(inviteLink)}';
+      }
+      if (channelId != null) {
+        url += '&channel_id=$channelId';
       }
       
       print('Fetching users from: $url');
@@ -371,12 +386,12 @@ class TelegramApiService {
       throw Exception('Failed to load users');
     } catch (e) {
       print('Error loading users: $e');
-      return RealisticUserGenerator.generateRealisticUsers(14);
+      return [];
     }
   }
 
-  static Future<List<User>> getUsersByInviteLink(String inviteLink) async {
-    return getChannelUsers(inviteLink: inviteLink);
+  static Future<List<User>> getUsersByInviteLink(String inviteLink, {int? channelId}) async {
+    return getChannelUsers(inviteLink: inviteLink, channelId: channelId);
   }
 
   static Future<bool> updateLinkAdmin(String inviteLink, int adminId) async {
@@ -455,19 +470,19 @@ class RealisticUserGenerator {
   static final Random _random = Random();
   
   static final List<String> _realNames = [
-    'Сергей Николаевич', 'Qudrat OBIDJONOV', 'Лиза', 'Елена', 'Yazgeldiyew777',
-    'Ser', 'Давид', 'Not simple001', 'LEV', 'Roman', 'Артем', 'Едуард Еремеев',
-    'Bora', 'Vitalii', 'Макс', 'Денис', 'Кирилл Тарасюк', 'Марина', 'Юрий Лупинос',
-    'Константин Смирнов', 'Русик', 'HOLIWOOD', 'Anerakko', 'Grigoriy', 'Юра',
-    'Назар Завальнюк', 'Xansaxatov02', 'Руслан', 'Оля', 'Надя', 'alisa', 
-    'Евгений Дмитрович', 'Tanya Ivanishyna', 'Dias Nazymbekovich', 'Ростик',
-    'Farxad', 'Олександр Бондаренко', 'mediknka', 'Eugene K', 'Андрей',
-    'Александр Малышев', 'FREAKHEAD', 'Лёха Былин', 'SkyFoxy', 'Letych',
-    'Rashford', 'Юрий Л', 'Jury Eresmann', 'Kaddafi', 'Zooro2', 'Kilmer Kilmerov',
-    'EVGENII', 'ВАРИ', 'Destiny', 'Ислам', 'Николай Коваленко', 'Murat SARI',
-    'Олексій', 'Анна Коваленко', 'Дмитро', 'Ирина Петрова', 'Максим Савченко',
-    'Катерина', 'Владислав', 'Софія Іванова', 'Артур', 'Марія Левченко',
-    'Богдан', 'Наталія', 'Кирило', 'Вікторія Мельник', 'Роман Гриценко'
+    'РЎРµСЂРіРµР№ РќРёРєРѕР»Р°РµРІРёС‡', 'Qudrat OBIDJONOV', 'Р›РёР·Р°', 'Р•Р»РµРЅР°', 'Yazgeldiyew777',
+    'Ser', 'Р”Р°РІРёРґ', 'Not simple001', 'LEV', 'Roman', 'РђСЂС‚РµРј', 'Р•РґСѓР°СЂРґ Р•СЂРµРјРµРµРІ',
+    'Bora', 'Vitalii', 'РњР°РєСЃ', 'Р”РµРЅРёСЃ', 'РљРёСЂРёР»Р» РўР°СЂР°СЃСЋРє', 'РњР°СЂРёРЅР°', 'Р®СЂРёР№ Р›СѓРїРёРЅРѕСЃ',
+    'РљРѕРЅСЃС‚Р°РЅС‚РёРЅ РЎРјРёСЂРЅРѕРІ', 'Р СѓСЃРёРє', 'HOLIWOOD', 'Anerakko', 'Grigoriy', 'Р®СЂР°',
+    'РќР°Р·Р°СЂ Р—Р°РІР°Р»СЊРЅСЋРє', 'Xansaxatov02', 'Р СѓСЃР»Р°РЅ', 'РћР»СЏ', 'РќР°РґСЏ', 'alisa', 
+    'Р•РІРіРµРЅРёР№ Р”РјРёС‚СЂРѕРІРёС‡', 'Tanya Ivanishyna', 'Dias Nazymbekovich', 'Р РѕСЃС‚РёРє',
+    'Farxad', 'РћР»РµРєСЃР°РЅРґСЂ Р‘РѕРЅРґР°СЂРµРЅРєРѕ', 'mediknka', 'Eugene K', 'РђРЅРґСЂРµР№',
+    'РђР»РµРєСЃР°РЅРґСЂ РњР°Р»С‹С€РµРІ', 'FREAKHEAD', 'Р›С‘С…Р° Р‘С‹Р»РёРЅ', 'SkyFoxy', 'Letych',
+    'Rashford', 'Р®СЂРёР№ Р›', 'Jury Eresmann', 'Kaddafi', 'Zooro2', 'Kilmer Kilmerov',
+    'EVGENII', 'Р’РђР Р', 'Destiny', 'РСЃР»Р°Рј', 'РќРёРєРѕР»Р°Р№ РљРѕРІР°Р»РµРЅРєРѕ', 'Murat SARI',
+    'РћР»РµРєСЃС–Р№', 'РђРЅРЅР° РљРѕРІР°Р»РµРЅРєРѕ', 'Р”РјРёС‚СЂРѕ', 'РСЂРёРЅР° РџРµС‚СЂРѕРІР°', 'РњР°РєСЃРёРј РЎР°РІС‡РµРЅРєРѕ',
+    'РљР°С‚РµСЂРёРЅР°', 'Р’Р»Р°РґРёСЃР»Р°РІ', 'РЎРѕС„С–СЏ Р†РІР°РЅРѕРІР°', 'РђСЂС‚СѓСЂ', 'РњР°СЂС–СЏ Р›РµРІС‡РµРЅРєРѕ',
+    'Р‘РѕРіРґР°РЅ', 'РќР°С‚Р°Р»С–СЏ', 'РљРёСЂРёР»Рѕ', 'Р’С–РєС‚РѕСЂС–СЏ РњРµР»СЊРЅРёРє', 'Р РѕРјР°РЅ Р“СЂРёС†РµРЅРєРѕ'
   ];
   
   static final List<String> _nicknames = [
@@ -478,9 +493,9 @@ class RealisticUserGenerator {
   ];
   
   static final List<String> _profileEmojis = [
-    '⭐', '🔥', '⚡', '💎', '🚀', '🌟', '💫', '🎯', '🏆', '🥇',
-    '💪', '🎪', '🎨', '🎵', '🎸', '🎮', '📱', '💻', '🌍', '🎭',
-    '🎬', '📸', '🎤', '🏀', '🌺', '🌸', '🦋', '❄️', '☀️', '🌙'
+    'в­ђ', 'рџ”Ґ', 'вљЎ', 'рџ’Ћ', 'рџљЂ', 'рџЊџ', 'рџ’«', 'рџЋЇ', 'рџЏ†', 'рџҐ‡',
+    'рџ’Є', 'рџЋЄ', 'рџЋЁ', 'рџЋµ', 'рџЋё', 'рџЋ®', 'рџ“±', 'рџ’»', 'рџЊЌ', 'рџЋ­',
+    'рџЋ¬', 'рџ“ё', 'рџЋ¤', 'рџЏЂ', 'рџЊє', 'рџЊё', 'рџ¦‹', 'вќ„пёЏ', 'вЂпёЏ', 'рџЊ™'
   ];
   
   static final List<Color> _telegramColors = [
@@ -533,14 +548,14 @@ class RealisticUserGenerator {
     DateTime date = DateTime.now().subtract(Duration(days: daysAgo));
     
     List<String> months = [
-      'янв', 'фев', 'мар', 'апр', 'май', 'июн',
-      'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+      'СЏРЅРІ', 'С„РµРІ', 'РјР°СЂ', 'Р°РїСЂ', 'РјР°Р№', 'РёСЋРЅ',
+      'РёСЋР»', 'Р°РІРі', 'СЃРµРЅ', 'РѕРєС‚', 'РЅРѕСЏ', 'РґРµРє'
     ];
     
     int hour = _random.nextDouble() < 0.7 ? 8 + _random.nextInt(15) : _random.nextInt(24);
     int minute = _random.nextInt(60);
     
-    return '${date.day} ${months[date.month - 1]}. ${date.year} в ${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
+    return '${date.day} ${months[date.month - 1]}. ${date.year} РІ ${hour.toString().padLeft(2, '0')}:${minute.toString().padLeft(2, '0')}';
   }
 }
 
@@ -613,19 +628,19 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
 
   String _getAdminJoinDate() {
     if (currentAdmin?.joinDate == null || currentAdmin!.joinDate.isEmpty) {
-      return "был(а) недавно";
+      return "Р±С‹Р»(Р°) РЅРµРґР°РІРЅРѕ";
     }
     
     try {
       final joinDate = DateTime.parse(currentAdmin!.joinDate);
       final months = [
-        'янв', 'фев', 'мар', 'апр', 'май', 'июн',
-        'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'
+        'СЏРЅРІ', 'С„РµРІ', 'РјР°СЂ', 'Р°РїСЂ', 'РјР°Р№', 'РёСЋРЅ',
+        'РёСЋР»', 'Р°РІРі', 'СЃРµРЅ', 'РѕРєС‚', 'РЅРѕСЏ', 'РґРµРє'
       ];
       
-      return '${joinDate.day} ${months[joinDate.month - 1]}. ${joinDate.year} в ${joinDate.hour.toString().padLeft(2, '0')}:${joinDate.minute.toString().padLeft(2, '0')}';
+      return '${joinDate.day} ${months[joinDate.month - 1]}. ${joinDate.year} РІ ${joinDate.hour.toString().padLeft(2, '0')}:${joinDate.minute.toString().padLeft(2, '0')}';
     } catch (e) {
-      return "4 июл. 2025 в 03:16";
+      return "4 РёСЋР». 2025 РІ 03:16";
     }
   }
 
@@ -699,22 +714,43 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
     
     try {
       print('Loading channels...');
-      final loadedChannels = await TelegramApiService.getAdminChannels();
+      var loadedChannels = await TelegramApiService.getAdminChannels();
       print('Loaded ${loadedChannels.length} channels');
+
+      if (loadedChannels.isEmpty) {
+        print('No channels in DB. Triggering Telegram sync...');
+        final synced = await TelegramApiService.syncTelegramData();
+        print('Sync finished: $synced');
+        if (synced) {
+          loadedChannels = await TelegramApiService.getAdminChannels();
+          print('Loaded ${loadedChannels.length} channels after sync');
+        }
+      }
+
+      Map<String, dynamic>? resolvedChannel = currentChannel;
+      if (loadedChannels.isNotEmpty) {
+        final exists = resolvedChannel != null &&
+            loadedChannels.any((channel) => channel['id'] == resolvedChannel!['id']);
+        if (!exists) {
+          resolvedChannel = loadedChannels.first;
+        }
+      } else {
+        resolvedChannel = null;
+      }
       
       print('Loading admins...');
       final loadedAdmins = await TelegramApiService.getAdmins();
       print('Loaded ${loadedAdmins.length} admins');
       
       print('Loading invite links...');
-      final loadedInviteLinks = await TelegramApiService.getInviteLinks();
+      final loadedInviteLinks = await TelegramApiService.getInviteLinks(
+        channelId: resolvedChannel?['id'],
+      );
       print('Loaded ${loadedInviteLinks.length} invite links');
       
       setState(() {
         adminChannels = loadedChannels;
-        if (adminChannels.isNotEmpty && currentChannel == null) {
-          currentChannel = adminChannels.first;
-        }
+        currentChannel = resolvedChannel;
         
         admins = loadedAdmins;
         if (admins.isNotEmpty && currentAdmin == null) {
@@ -737,8 +773,8 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
           channelName = currentInviteLink!.channelName;
           joinedCount = currentInviteLink!.totalUsers.toString();
         } else if (inviteLinks.isEmpty) {
-          inviteLink = "t.me/+fallback";
-          channelName = "Для друзей";
+          inviteLink = "";
+          channelName = currentChannel?['title'] ?? "";
           joinedCount = "0";
         }
       });
@@ -748,10 +784,10 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
     } catch (e) {
       print('Error loading data: $e');
       setState(() {
-        users = RealisticUserGenerator.generateRealisticUsers(14);
-        joinedCount = "14";
-        inviteLink = "t.me/+fallback";
-        channelName = "Для друзей";
+        users = [];
+        joinedCount = "0";
+        inviteLink = "";
+        channelName = currentChannel?['title'] ?? "";
         isLoading = false;
       });
     }
@@ -764,10 +800,15 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
       
       if (currentInviteLink != null && currentInviteLink!.link.isNotEmpty) {
         print('Loading users for specific invite link: ${currentInviteLink!.link}');
-        loadedUsers = await TelegramApiService.getUsersByInviteLink(currentInviteLink!.link);
+        loadedUsers = await TelegramApiService.getUsersByInviteLink(
+          currentInviteLink!.link,
+          channelId: currentChannel?['id'],
+        );
       } else {
         print('Loading all users (no specific invite link)');
-        loadedUsers = await TelegramApiService.getChannelUsers();
+        loadedUsers = await TelegramApiService.getChannelUsers(
+          channelId: currentChannel?['id'],
+        );
       }
       
       print('Loaded ${loadedUsers.length} users');
@@ -785,16 +826,31 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
     } catch (e) {
       print('Error loading users: $e');
       setState(() {
-        users = RealisticUserGenerator.generateRealisticUsers(5);
+        users = [];
         isLoading = false;
       });
+    }
+  }
+
+  static Future<bool> syncTelegramData() async {
+    try {
+      final response = await http.post(Uri.parse('$baseUrl/sync-telegram'));
+
+      if (response.statusCode == 200) {
+        final data = json.decode(response.body);
+        return data['success'] == true;
+      }
+      return false;
+    } catch (e) {
+      print('Error syncing telegram data: $e');
+      return false;
     }
   }
   
   void _showChannelSelector() async {
     if (adminChannels.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text('Канали не завантажені'), backgroundColor: Color(0xFF1C1C1E)),
+        SnackBar(content: Text('РљР°РЅР°Р»Рё РЅРµ Р·Р°РІР°РЅС‚Р°Р¶РµРЅС–'), backgroundColor: Color(0xFF1C1C1E)),
       );
       return;
     }
@@ -803,7 +859,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
       context: context,
       builder: (context) => AlertDialog(
         backgroundColor: Color(0xFF1C1C1E),
-        title: Text('Виберіть канал', style: TextStyle(color: Colors.white)),
+        title: Text('Р’РёР±РµСЂС–С‚СЊ РєР°РЅР°Р»', style: TextStyle(color: Colors.white)),
         content: SizedBox(
           width: double.maxFinite,
           child: ListView.builder(
@@ -820,7 +876,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                   child: Icon(CupertinoIcons.chat_bubble_2, color: Colors.white, size: 20),
                 ),
                 title: Text(channel['title'] ?? 'Unknown Channel', style: TextStyle(color: Colors.white, fontSize: 16)),
-                subtitle: Text('${channel['participants_count'] ?? 0} підписників', style: TextStyle(color: Color(0xFF8E8E93), fontSize: 12)),
+                subtitle: Text('${channel['participants_count'] ?? 0} РїС–РґРїРёСЃРЅРёРєС–РІ', style: TextStyle(color: Color(0xFF8E8E93), fontSize: 12)),
                 trailing: isSelected ? Icon(Icons.check_circle, color: Color(0xFF007AFF)) : null,
                 onTap: () => Navigator.of(context).pop(channel),
               );
@@ -830,7 +886,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: Text('Відміна', style: TextStyle(color: Color(0xFF8E8E93))),
+            child: Text('Р’С–РґРјС–РЅР°', style: TextStyle(color: Color(0xFF8E8E93))),
           ),
         ],
       ),
@@ -843,17 +899,51 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
 
   Future<void> _switchToChannel(Map<String, dynamic> newChannel) async {
     setState(() {
+      isLoading = true;
       currentChannel = newChannel;
       channelName = newChannel['title'] ?? 'Unknown Channel';
       inviteLinks.clear();
       currentInviteLink = null;
+      inviteLink = "";
+      joinedCount = "0";
       users.clear();
       deletedUserIndexes.clear();
     });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(content: Text('Переключено на: ${newChannel['title']}'), backgroundColor: Color(0xFF1C1C1E)),
-    );
+    try {
+      final loadedInviteLinks = await TelegramApiService.getInviteLinks(
+        channelId: newChannel['id'],
+      );
+
+      setState(() {
+        inviteLinks = loadedInviteLinks;
+        if (inviteLinks.isNotEmpty) {
+          currentInviteLink = inviteLinks.first;
+          inviteLink = currentInviteLink!.link;
+          joinedCount = currentInviteLink!.totalUsers.toString();
+        }
+      });
+
+      await _loadUsersForCurrentLink();
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('РџРµСЂРµРєР»СЋС‡РµРЅРѕ РЅР°: ${newChannel['title']}'),
+          backgroundColor: Color(0xFF1C1C1E),
+        ),
+      );
+    } catch (e) {
+      print('Error switching channel: $e');
+      setState(() {
+        isLoading = false;
+      });
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('РћС€РёР±РєР° РїРµСЂРµРєР»СЋС‡РµРЅРёСЏ РєР°РЅР°Р»Р°'),
+          backgroundColor: Color(0xFFFF3B30),
+        ),
+      );
+    }
   }
 
   void _showInviteLinkSelector() async {
@@ -862,7 +952,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
     if (inviteLinks.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Запрошувальні посилання не завантажені'),
+          content: Text('Р—Р°РїСЂРѕС€СѓРІР°Р»СЊРЅС– РїРѕСЃРёР»Р°РЅРЅСЏ РЅРµ Р·Р°РІР°РЅС‚Р°Р¶РµРЅС–'),
           backgroundColor: Color(0xFF1C1C1E),
         ),
       );
@@ -888,7 +978,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
         return AlertDialog(
           backgroundColor: Color(0xFF1C1C1E),
           title: Text(
-            'Выберите ссылку',
+            'Р’С‹Р±РµСЂРёС‚Рµ СЃСЃС‹Р»РєСѓ',
             style: TextStyle(color: Colors.white),
           ),
           content: SizedBox(
@@ -933,7 +1023,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                         ),
                       ),
                       Text(
-                        '${link.totalUsers} участников',
+                        '${link.totalUsers} СѓС‡Р°СЃС‚РЅРёРєРѕРІ',
                         style: TextStyle(
                           color: Color(0xFF8E8E93),
                           fontSize: 12,
@@ -959,7 +1049,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
               child: Text(
-                'Отмена',
+                'РћС‚РјРµРЅР°',
                 style: TextStyle(color: Color(0xFF8E8E93)),
               ),
             ),
@@ -979,7 +1069,10 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
     });
 
     try {
-      final loadedUsers = await TelegramApiService.getUsersByInviteLink(newLink.link);
+      final loadedUsers = await TelegramApiService.getUsersByInviteLink(
+        newLink.link,
+        channelId: currentChannel?['id'],
+      );
       
       setState(() {
         users = loadedUsers;
@@ -990,7 +1083,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
 
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Переключено на: ${newLink.displayTitle}'),
+          content: Text('РџРµСЂРµРєР»СЋС‡РµРЅРѕ РЅР°: ${newLink.displayTitle}'),
           backgroundColor: Color(0xFF1C1C1E),
         ),
       );
@@ -1001,7 +1094,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
       });
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Ошибка загрузки данных'),
+          content: Text('РћС€РёР±РєР° Р·Р°РіСЂСѓР·РєРё РґР°РЅРЅС‹С…'),
           backgroundColor: Color(0xFFFF3B30),
         ),
       );
@@ -1014,7 +1107,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
     if (admins.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
-          content: Text('Администраторы не загружены'),
+          content: Text('РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂС‹ РЅРµ Р·Р°РіСЂСѓР¶РµРЅС‹'),
           backgroundColor: Color(0xFF1C1C1E),
         ),
       );
@@ -1035,14 +1128,14 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
         });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Администратор изменен'),
+            content: Text('РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ РёР·РјРµРЅРµРЅ'),
             backgroundColor: Color(0xFF1C1C1E),
           ),
         );
       } else {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Ошибка изменения администратора'),
+            content: Text('РћС€РёР±РєР° РёР·РјРµРЅРµРЅРёСЏ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°'),
             backgroundColor: Color(0xFFFF3B30),
           ),
         );
@@ -1067,7 +1160,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
   void _showCreateLinkPage() {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Перехід на сторінку створення посилання'),
+        content: Text('РџРµСЂРµС…С–Рґ РЅР° СЃС‚РѕСЂС–РЅРєСѓ СЃС‚РІРѕСЂРµРЅРЅСЏ РїРѕСЃРёР»Р°РЅРЅСЏ'),
         backgroundColor: Color(0xFF007AFF),
       ),
     );
@@ -1076,7 +1169,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
   void _showChannelSwitcher() {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Вибір каналу'),
+        content: Text('Р’РёР±С–СЂ РєР°РЅР°Р»Сѓ'),
         backgroundColor: Color(0xFF007AFF),
       ),
     );
@@ -1090,7 +1183,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
         return AlertDialog(
           backgroundColor: Color(0xFF1C1C1E),
           title: Text(
-            'Выберите администратора',
+            'Р’С‹Р±РµСЂРёС‚Рµ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°',
             style: TextStyle(color: Colors.white),
           ),
           content: SizedBox(
@@ -1149,7 +1242,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
               child: Text(
-                'Отмена',
+                'РћС‚РјРµРЅР°',
                 style: TextStyle(color: Color(0xFF8E8E93)),
               ),
             ),
@@ -1319,7 +1412,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
           children: [
             PopupMenuButton<String>(
               icon: Text(
-                "Изм.",
+                "РР·Рј.",
                 style: TextStyle(
                   color: Color(0xFF007AFF),
                   fontSize: 17,
@@ -1342,7 +1435,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                     children: [
                       Icon(CupertinoIcons.refresh, color: Color(0xFF007AFF), size: 20),
                       SizedBox(width: 12),
-                      Text('Оновити дані', style: TextStyle(color: Colors.white, fontSize: 16)),
+                      Text('РћРЅРѕРІРёС‚Рё РґР°РЅС–', style: TextStyle(color: Colors.white, fontSize: 16)),
                     ],
                   ),
                 ),
@@ -1352,7 +1445,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                     children: [
                       Icon(CupertinoIcons.link, color: Color(0xFF007AFF), size: 20),
                       SizedBox(width: 12),
-                      Text('Створити посилання', style: TextStyle(color: Colors.white, fontSize: 16)),
+                      Text('РЎС‚РІРѕСЂРёС‚Рё РїРѕСЃРёР»Р°РЅРЅСЏ', style: TextStyle(color: Colors.white, fontSize: 16)),
                     ],
                   ),
                 ),
@@ -1362,7 +1455,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                     children: [
                       Icon(CupertinoIcons.arrow_2_squarepath, color: Color(0xFF007AFF), size: 20),
                       SizedBox(width: 12),
-                      Text('Змінити канал', style: TextStyle(color: Colors.white, fontSize: 16)),
+                      Text('Р—РјС–РЅРёС‚Рё РєР°РЅР°Р»', style: TextStyle(color: Colors.white, fontSize: 16)),
                     ],
                   ),
                 ),
@@ -1371,7 +1464,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
             ),
             
             Text(
-              channelName.isNotEmpty ? channelName : "Для друзей",
+              channelName.isNotEmpty ? channelName : "Р”Р»СЏ РґСЂСѓР·РµР№",
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 17,
@@ -1380,7 +1473,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
             ),
             
             Text(
-              "Готово",
+              "Р“РѕС‚РѕРІРѕ",
               style: TextStyle(
                 color: Color(0xFF007AFF),
                 fontSize: 17,
@@ -1449,11 +1542,11 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
             child: Row(
               children: [
                 Expanded(
-                  child: _buildActionButton("Копировать", _copyLink),
+                  child: _buildActionButton("РљРѕРїРёСЂРѕРІР°С‚СЊ", _copyLink),
                 ),
                 SizedBox(width: 12),
                 Expanded(
-                  child: _buildActionButton("Поделиться", _shareLink),
+                  child: _buildActionButton("РџРѕРґРµР»РёС‚СЊСЃСЏ", _shareLink),
                 ),
               ],
             ),
@@ -1465,7 +1558,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
             padding: EdgeInsets.symmetric(horizontal: 16, vertical: 6),
             alignment: Alignment.centerLeft,
             child: Text(
-              "ССЫЛКА СОЗДАНА",
+              "РЎРЎР«Р›РљРђ РЎРћР—Р”РђРќРђ",
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 13,
@@ -1532,7 +1625,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                         errorBuilder: (context, error, stackTrace) {
                           return Center(
                             child: Text(
-                              currentAdmin?.initials ?? "А",
+                              currentAdmin?.initials ?? "Рђ",
                               style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 14,
@@ -1562,7 +1655,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                     )
                   : Center(
                       child: Text(
-                        currentAdmin?.initials ?? "А",
+                        currentAdmin?.initials ?? "Рђ",
                         style: TextStyle(
                           color: Colors.white,
                           fontSize: 14,
@@ -1578,7 +1671,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    currentAdmin?.displayName ?? "Администратор",
+                    currentAdmin?.displayName ?? "РђРґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂ",
                     style: TextStyle(
                       color: Colors.white,
                       fontSize: 16,
@@ -1614,7 +1707,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
       color: Color(0xFF1C1C1E),
       alignment: Alignment.centerLeft,
       child: Text(
-        "$visibleUsersCount ПРИСОЕДИНИЛИСЬ",
+        "$visibleUsersCount РџР РРЎРћР•Р”РРќРР›РРЎР¬",
         style: TextStyle(
           color: Colors.white,
           fontSize: 13,
@@ -1639,7 +1732,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
         padding: EdgeInsets.all(16),
         child: Center(
           child: Text(
-            'Нет пользователей для отображения',
+            'РќРµС‚ РїРѕР»СЊР·РѕРІР°С‚РµР»РµР№ РґР»СЏ РѕС‚РѕР±СЂР°Р¶РµРЅРёСЏ',
             style: TextStyle(
               color: Color(0xFF8E8E93),
               fontSize: 16,
@@ -1667,7 +1760,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
         });
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content: Text('Пользователь удален'),
+            content: Text('РџРѕР»СЊР·РѕРІР°С‚РµР»СЊ СѓРґР°Р»РµРЅ'),
             backgroundColor: Color(0xFF1C1C1E),
             duration: Duration(seconds: 2),
           ),
@@ -1803,7 +1896,7 @@ class _TelegramStylePageState extends State<TelegramStylePage> with TickerProvid
     Clipboard.setData(ClipboardData(text: inviteLink));
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Ссылка скопирована'),
+        content: Text('РЎСЃС‹Р»РєР° СЃРєРѕРїРёСЂРѕРІР°РЅР°'),
         backgroundColor: Color(0xFF1C1C1E),
       ),
     );

@@ -355,6 +355,10 @@ def main():
         # Start API
         if not process_manager.start_api():
             return 1
+
+        # Start Telegram monitoring
+        if not process_manager.start_monitoring():
+            print(f"{Colors.YELLOW}Monitoring didn't start, API will continue without live Telegram sync{Colors.ENDC}")
         
         # Start Flutter (if available)
         if flutter_available:
@@ -367,6 +371,7 @@ def main():
         print(f"\n{Colors.GREEN}{Colors.BOLD}System started!{Colors.ENDC}")
         print(f"{Colors.BLUE}Available services:{Colors.ENDC}")
         print(f"  • API: http://127.0.0.1:8000/api/status")
+        print(f"  • Telegram monitoring: {'running' if process_manager.monitoring_process else 'not running'}")
         print(f"  • Press Ctrl+C to stop system")
         if flutter_available:
             print(f"  • Flutter app: running in separate window")

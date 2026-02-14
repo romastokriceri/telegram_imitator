@@ -4,7 +4,7 @@ import sqlite3
 from datetime import datetime
 from telethon import TelegramClient
 from telethon.tl.functions.messages import GetExportedChatInvitesRequest
-from config import API_ID, API_HASH, PHONE, DATABASE_PATH
+from config import API_ID, API_HASH, PHONE, BOT_TOKEN, DATABASE_PATH
 
 class TelegramSync:
     def __init__(self):
@@ -12,7 +12,10 @@ class TelegramSync:
         
     async def start(self):
         """Запуск клієнта"""
-        await self.client.start(phone=lambda: PHONE)
+        if BOT_TOKEN:
+            await self.client.start(bot_token=BOT_TOKEN)
+        else:
+            await self.client.start(phone=lambda: PHONE)
         
     async def stop(self):
         """Зупинка клієнта"""
