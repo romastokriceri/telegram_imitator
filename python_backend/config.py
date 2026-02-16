@@ -45,7 +45,7 @@ AVATARS_PATH = 'static/avatars'
 CHANNELS_LIST = [
     "-1001234567890",
     "-1009876543210",
-    "-2797005982",
+    "-1002797005982",
     "@test_analytics_1232"
     
 ]

@@ -13,8 +13,8 @@ from telethon.tl.functions.messages import (
     GetChatInviteImportersRequest,
     GetExportedChatInvitesRequest,
 )
-from telethon.tl.types import Channel
-from telethon.utils import get_display_name, get_peer_id
+from telethon.tl.types import Channel, ChannelParticipantsAdmins, InputUserEmpty
+from telethon.utils import get_display_name, get_input_user, get_peer_id
 
 from config import API_HASH, API_ID, DATABASE_PATH, PHONE
 from database_migration import migrate_database
@@ -87,6 +87,7 @@ class AdminLogParser:
                 continue
 
             channel_id = get_peer_id(entity)
+            print(f"DEBUG: Found channel '{entity.title}' with ID: {channel_id}")
             if channel_id in seen_ids:
                 continue
 
@@ -111,9 +112,31 @@ class AdminLogParser:
 
         ref: Any = channel_arg
         if channel_arg.lstrip("-").isdigit():
-            ref = int(channel_arg)
+            channel_id = int(channel_arg)
 
-        entity = await self.client.get_entity(ref)
+            # If ID is positive without -100, add -100 prefix.
+            if channel_id > 0:
+                ref = f"-100{channel_id}"
+            elif not str(channel_id).startswith("-100"):
+                # Convert -2797005982 -> -1002797005982
+                ref = f"-100{abs(channel_id)}"
+            else:
+                ref = channel_id
+
+        try:
+            entity = await self.client.get_entity(ref)
+        except ValueError as e:
+            from telethon.tl.types import PeerChannel
+
+            clean_id = abs(int(str(ref).replace("-100", "")))
+            try:
+                entity = await self.client.get_entity(PeerChannel(clean_id))
+            except Exception:
+                raise RuntimeError(
+                    f"Failed to resolve channel {channel_arg}. "
+                    f"Try format: -100{clean_id} or use @username or invite link"
+                ) from e
+
         if not isinstance(entity, Channel) or not (
             hasattr(entity, "megagroup") or hasattr(entity, "broadcast")
         ):
@@ -244,6 +267,7 @@ class AdminLogParser:
         ).fetchone()
 
         now_iso = _iso_utc(datetime.now(timezone.utc))
+        provided_fields = set(user_payload.keys())
         base_payload = {
             "user_id": user_id,
             "username": user_payload.get("username", ""),
@@ -264,9 +288,86 @@ class AdminLogParser:
         if existing:
             payload.pop("join_date", None)
             payload.pop("user_id", None)
+            if "invite_link" not in provided_fields:
+                payload.pop("invite_link", None)
+            if "is_admin" not in provided_fields:
+                payload.pop("is_admin", None)
+            if not payload:
+                return
             self._update_by_id(cursor, "users", "user_id", user_id, payload)
         else:
             self._insert_or_replace(cursor, "users", payload)
+
+    async def parse_admins(
+        self,
+        channels: List[Dict[str, Any]],
+        limit: int = 0,
+    ) -> Dict[str, int]:
+        conn = sqlite3.connect(DATABASE_PATH)
+        users_cols = self._table_columns(conn, "users")
+        channels_cols = self._table_columns(conn, "channels")
+        cursor = conn.cursor()
+
+        admin_ids = set()
+
+        try:
+            for channel in channels:
+                self._upsert_channel_row(cursor, channels_cols, channel)
+                conn.commit()
+
+                print(f"\n[ADMINS] {channel['title']} ({channel['id']})")
+                channel_admins = 0
+
+                try:
+                    iter_limit = None if limit <= 0 else limit
+                    async for user in self.client.iter_participants(
+                        channel["entity"],
+                        filter=ChannelParticipantsAdmins(),
+                        limit=iter_limit,
+                    ):
+                        user_id = getattr(user, "id", None)
+                        if not user_id:
+                            continue
+
+                        avatar_path = await self._download_avatar(user, user_id)
+                        last_seen = self._extract_last_seen(user)
+                        if not last_seen:
+                            last_seen = _iso_utc(datetime.now(timezone.utc))
+
+                        payload = {
+                            "user_id": user_id,
+                            "username": getattr(user, "username", "") or "",
+                            "first_name": getattr(user, "first_name", "") or "",
+                            "last_name": getattr(user, "last_name", "") or "",
+                            "phone": getattr(user, "phone", "") or "",
+                            "join_date": _iso_utc(datetime.now(timezone.utc)),
+                            "last_seen": last_seen,
+                            "avatar_path": avatar_path,
+                            "is_premium": int(bool(getattr(user, "premium", False))),
+                            "is_bot": int(bool(getattr(user, "bot", False))),
+                            "is_admin": 1,
+                            "channel_id": channel["id"],
+                        }
+                        self._upsert_user(cursor, users_cols, payload)
+                        admin_ids.add(user_id)
+                        channel_admins += 1
+
+                    conn.commit()
+                    print(f"  admins synced: {channel_admins}")
+                except FloodWaitError as e:
+                    wait_for = int(e.seconds) + 2
+                    print(f"  FloodWait while loading admins: sleeping {wait_for}s")
+                    await asyncio.sleep(wait_for)
+                except Exception as e:
+                    print(f"  ERROR: failed to load admins: {e}")
+
+            if not admin_ids:
+                print("No admins discovered; existing admin flags left unchanged.")
+
+        finally:
+            conn.close()
+
+        return {"admins": len(admin_ids)}
 
     async def _load_user(self, user_id: Optional[int], users_map: Dict[int, Any]) -> Optional[Any]:
         if not user_id:
@@ -289,14 +390,15 @@ class AdminLogParser:
             return ""
         try:
             avatar_path = os.path.join(self.avatar_dir, f"{user_id}.jpg")
+            avatar_filename = os.path.basename(avatar_path)
             if os.path.exists(avatar_path):
-                return avatar_path
+                return avatar_filename
             downloaded = await self.client.download_profile_photo(
                 user,
                 file=avatar_path,
                 download_big=False,
             )
-            return avatar_path if downloaded else ""
+            return avatar_filename if downloaded else ""
         except Exception:
             return ""
 
@@ -571,22 +673,18 @@ class AdminLogParser:
                         is_active=0 if getattr(invite, "revoked", False) else 1,
                     )
 
-                    offset_user = None
+                    offset_user = InputUserEmpty()
                     offset_date = None
                     link_users = 0
                     while True:
                         try:
                             request_kwargs = {
                                 "peer": channel["entity"],
+                                "offset_date": offset_date,
+                                "offset_user": offset_user,
                                 "link": link,
                                 "limit": page_limit,
                             }
-                            # Pagination for >100 users:
-                            # continue from the last importer date+user pair.
-                            if offset_user is not None:
-                                request_kwargs["offset_user"] = offset_user
-                            if offset_date is not None:
-                                request_kwargs["offset_date"] = offset_date
 
                             importers_result = await self.client(
                                 GetChatInviteImportersRequest(**request_kwargs)
@@ -637,10 +735,15 @@ class AdminLogParser:
 
                         last_importer = importers[-1]
                         offset_date = getattr(last_importer, "date", None)
-                        offset_user = getattr(last_importer, "user", None)
-                        if offset_user is None:
+                        offset_user_candidate = getattr(last_importer, "user", None)
+                        if offset_user_candidate is None:
                             # Fallback: resolve user entity when importer.user is absent.
-                            offset_user = await self._load_user(last_importer.user_id, {})
+                            offset_user_candidate = await self._load_user(last_importer.user_id, {})
+                        try:
+                            offset_user = get_input_user(offset_user_candidate)
+                        except (TypeError, ValueError):
+                            # Keep parser robust when Telegram omits user details.
+                            offset_user = InputUserEmpty()
                         await asyncio.sleep(1)
 
                     cursor.execute(
@@ -681,6 +784,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_importers = sub.add_parser("importers", help="Parse users by invite importers")
     p_importers.add_argument("--channel", help="Single channel id/username")
     p_importers.add_argument("--page-limit", type=int, default=100, help="Rows per request")
+
+    p_admins = sub.add_parser("admins", help="Sync real admins from channel participants")
+    p_admins.add_argument("--channel", help="Single channel id/username")
+    p_admins.add_argument("--limit", type=int, default=0, help="Max admins per channel (0 = all)")
 
     p_full = sub.add_parser("full", help="Run event-logs and importers sequentially")
     p_full.add_argument("--channel", help="Single channel id/username")
@@ -726,7 +833,19 @@ async def async_main(args: argparse.Namespace) -> int:
             print(f"\nDone: links={result['links']} users_written={result['users']}")
             return 0
 
+        if args.utility == "admins":
+            result = await parser.parse_admins(
+                channels=channels,
+                limit=args.limit,
+            )
+            print(f"\nDone: admins_synced={result['admins']}")
+            return 0
+
         if args.utility == "full":
+            admins_result = await parser.parse_admins(
+                channels=channels,
+                limit=0,
+            )
             logs_result = await parser.parse_event_logs(
                 channels=channels,
                 hours_back=args.hours,
@@ -738,6 +857,7 @@ async def async_main(args: argparse.Namespace) -> int:
             )
             print(
                 "\nDone: "
+                f"admins={admins_result['admins']} "
                 f"events={logs_result['events']} "
                 f"event_users={logs_result['users']} "
                 f"links={importers_result['links']} "

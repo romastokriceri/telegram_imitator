@@ -130,7 +130,7 @@ def install_flutter_deps():
     print(f"\n{Colors.YELLOW}Preparing Flutter app...{Colors.ENDC}")
     
     current_dir = Path.cwd()
-    exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'telegram_channel_analytics.exe'
+    exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'flutter_application_1.exe'
     
     # If .exe already exists, do nothing
     if exe_path.exists():
@@ -234,11 +234,44 @@ class ProcessManager:
         """Start monitoring process"""
         print(f"\n{Colors.YELLOW}Starting monitoring...{Colors.ENDC}")
         try:
-            backend_dir = Path.cwd() / 'python_backend'
-            
-            # Real-time output для моніторингу (БЕЗ subprocess.PIPE!)
+            project_dir = Path(__file__).resolve().parent
+            backend_dir = project_dir / 'python_backend'
+            parser_file = backend_dir / 'admin_log_parser.py'
+            userbot_file = backend_dir / 'telegram_userbot.py'
+
+            if not backend_dir.exists():
+                print(f"{Colors.RED}Backend directory not found: {backend_dir}{Colors.ENDC}")
+                return False
+
+            if not userbot_file.exists():
+                print(f"{Colors.RED}telegram_userbot.py not found: {userbot_file}{Colors.ENDC}")
+                return False
+
+            # First, run one-shot admin log sync (absolute path, independent from current cwd)
+            if parser_file.exists():
+                print(f"{Colors.YELLOW}Running admin log sync...{Colors.ENDC}")
+                sync_result = subprocess.run(
+                    [
+                        sys.executable,
+                        str(parser_file),
+                        'full',
+                        '--hours',
+                        '168',
+                        '--page-limit',
+                        '100',
+                    ],
+                    cwd=str(backend_dir),
+                )
+                if sync_result.returncode == 0:
+                    print(f"{Colors.GREEN}Admin log sync completed{Colors.ENDC}")
+                else:
+                    print(f"{Colors.YELLOW}Admin log sync finished with code {sync_result.returncode}{Colors.ENDC}")
+            else:
+                print(f"{Colors.YELLOW}admin_log_parser.py not found, skipping sync{Colors.ENDC}")
+
+            # Then start real-time userbot monitoring
             self.monitoring_process = subprocess.Popen(
-                [sys.executable, 'telegram_userbot.py'],
+                [sys.executable, str(userbot_file)],
                 cwd=str(backend_dir)
             )
             time.sleep(2)

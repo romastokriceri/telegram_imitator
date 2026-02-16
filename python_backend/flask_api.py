@@ -62,19 +62,20 @@ def get_db_connection():
                     creator_user_id INTEGER
                 )
             ''')
-            # Add test admins
-            test_admins = [
-                (1, 'admin1', 'Lyubov', '', '', '2025-07-04 03:16', '', '', 0, 0, '', 1),
-                (2, 'admin2', 'Sergey', 'Nikolaevich', '', '2025-07-05 10:30', '', '', 0, 0, '', 1),
-                (3, 'admin3', 'Elena', '', '', '2025-07-06 15:45', '', '', 0, 0, '', 1)
-            ]
-            for admin in test_admins:
-                cursor.execute('''
-                    INSERT OR REPLACE INTO users 
-                    (user_id, username, first_name, last_name, phone, join_date, 
-                     last_seen, avatar_path, is_premium, is_bot, invite_link, is_admin)
-                    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                ''', admin)
+            seed_test_admins = os.getenv("SEED_TEST_ADMINS", "0").strip().lower() in ("1", "true", "yes", "on")
+            if seed_test_admins:
+                test_admins = [
+                    (1, 'admin1', 'Lyubov', '', '', '2025-07-04 03:16', '', '', 0, 0, '', 1),
+                    (2, 'admin2', 'Sergey', 'Nikolaevich', '', '2025-07-05 10:30', '', '', 0, 0, '', 1),
+                    (3, 'admin3', 'Elena', '', '', '2025-07-06 15:45', '', '', 0, 0, '', 1)
+                ]
+                for admin in test_admins:
+                    cursor.execute('''
+                        INSERT OR REPLACE INTO users 
+                        (user_id, username, first_name, last_name, phone, join_date, 
+                         last_seen, avatar_path, is_premium, is_bot, invite_link, is_admin)
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                    ''', admin)
             conn.commit()
             conn.close()
     
@@ -119,6 +120,7 @@ def get_users():
         limit = request.args.get('limit', 100, type=int)
         invite_link = request.args.get('invite_link')
         channel_id = request.args.get('channel_id', type=int)
+        include_admins = str(request.args.get('include_admins', '0')).strip().lower() in ('1', 'true', 'yes', 'on')
 
         query = "SELECT * FROM users"
         params = []
@@ -131,6 +133,9 @@ def get_users():
         if channel_id is not None:
             filters.append("channel_id = ?")
             params.append(channel_id)
+
+        if not include_admins:
+            filters.append("COALESCE(is_admin, 0) = 0")
 
         if filters:
             query += " WHERE " + " AND ".join(filters)
@@ -152,7 +157,7 @@ def get_users():
                 'username': user['username'] or '',
                 'joinDate': user['join_date'] or '',
                 'lastSeen': user['last_seen'] or '',
-                'avatarPath': user['avatar_path'],
+                'avatarPath': os.path.basename(user['avatar_path']) if user['avatar_path'] else '',
                 'isPremium': bool(user['is_premium']),
                 'isBot': bool(user['is_bot']),
                 'isAdmin': bool(user['is_admin'] if 'is_admin' in user.keys() else 0),
@@ -190,7 +195,7 @@ def get_admins():
                 'id': admin['user_id'],
                 'name': f"{admin['first_name'] or ''} {admin['last_name'] or ''}".strip(),
                 'username': admin['username'] or '',
-                'avatarPath': admin['avatar_path'],
+                'avatarPath': os.path.basename(admin['avatar_path']) if admin['avatar_path'] else '',
                 'joinDate': admin['join_date']
             })
         
@@ -269,6 +274,8 @@ def get_invite_links():
     try:
         bot_id = get_current_bot_user_id()
         channel_id = request.args.get('channel_id', type=int)
+        only_with_users = str(request.args.get('only_with_users', '1')).strip().lower() in ('1', 'true', 'yes', 'on')
+        mine_only = str(request.args.get('mine_only', '0')).strip().lower() in ('1', 'true', 'yes', 'on')
 
         conn = get_db_connection()
         cursor = conn.cursor()
@@ -289,7 +296,7 @@ def get_invite_links():
         params = []
         filters = []
 
-        if bot_id is not None:
+        if mine_only and bot_id is not None:
             filters.append("il.creator_user_id = ?")
             params.append(bot_id)
 
@@ -305,8 +312,12 @@ def get_invite_links():
                      il.created_date, il.is_active, il.expire_date, il.creator_user_id,
                      il.channel_id, ch.title,
                      u.first_name, u.last_name, u.username, u.avatar_path
-            ORDER BY il.created_date DESC
         '''
+
+        if only_with_users:
+            query += ' HAVING COUNT(users.user_id) > 0 OR il.usage_count > 0'
+
+        query += ' ORDER BY il.created_date DESC'
 
         cursor.execute(query, params)
 
@@ -328,7 +339,7 @@ def get_invite_links():
                 'creatorId': row['creator_user_id'],
                 'creatorName': creator_name or 'Unknown',
                 'creatorUsername': row['creator_username'] or '',
-                'creatorAvatar': row['creator_avatar'],
+                'creatorAvatar': os.path.basename(row['creator_avatar']) if row['creator_avatar'] else '',
                 'channelId': row['channel_id'],
                 'channelTitle': row['channel_title'] or ''
             }

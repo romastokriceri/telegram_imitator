@@ -77,11 +77,13 @@ def migrate_database():
             print("Adding is_admin field to users...")
             cursor.execute('ALTER TABLE users ADD COLUMN is_admin INTEGER DEFAULT 0')
         
-        # Add test admins if table is empty
+        # Optionally seed test admins for local demo only
         cursor.execute("SELECT COUNT(*) FROM users WHERE is_admin = 1")
         admin_count = cursor.fetchone()[0]
-        
-        if admin_count == 0:
+
+        seed_test_admins = os.getenv("SEED_TEST_ADMINS", "0").strip().lower() in ("1", "true", "yes", "on")
+
+        if admin_count == 0 and seed_test_admins:
             print("Adding test admins...")
             test_admins = [
                 (1, 'admin1', 'Lyubov', '', '', '2025-07-04 03:16', '', '', 0, 0, '', 1),
@@ -96,6 +98,8 @@ def migrate_database():
                      last_seen, avatar_path, is_premium, is_bot, invite_link, is_admin)
                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 ''', admin)
+        elif admin_count == 0:
+            print("Skipping test admins seeding (SEED_TEST_ADMINS is not enabled)")
         
         conn.commit()
         conn.close()
