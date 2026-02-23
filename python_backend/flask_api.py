@@ -14,7 +14,7 @@ try:
 except ImportError:
     # Fallback config if config.py doesn't exist
     DATABASE_PATH = 'analytics.db'
-    FLASK_HOST = '127.0.0.1'
+    FLASK_HOST = 'http://127.0.0.1:4040'
     FLASK_PORT = 8000
     FLASK_DEBUG = False
     FLASK_USE_RELOADER = False

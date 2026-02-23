@@ -47,7 +47,7 @@ def check_requirements():
     print(f"Current directory: {current_dir}")
     
     # Check for existing .exe file
-    exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'telegram_channel_analytics.exe'
+    exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'flutter_application_1.exe'
     
     flutter_available = False
     if exe_path.exists():
@@ -296,7 +296,7 @@ class ProcessManager:
             if current_dir.name == 'python_backend':
                 current_dir = current_dir.parent
             
-            exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'telegram_channel_analytics.exe'
+            exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'flutter_application_1.exe'
             
             if not exe_path.exists():
                 print(f"{Colors.RED}.exe file not found: {exe_path}{Colors.ENDC}")

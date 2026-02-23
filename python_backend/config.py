@@ -22,7 +22,7 @@ PHONE = os.getenv('TELEGRAM_PHONE', '+380994392876')
 
 # РљР°РЅР°Р» РґР»СЏ РјРѕРЅС–С‚РѕСЂРёРЅРіСѓ
 CHANNEL_USERNAME = os.getenv('CHANNEL_USERNAME', '')
-CHANNEL_ID = _env_int('CHANNEL_ID', -2797005982)
+CHANNEL_ID = _env_int('CHANNEL_ID', -1002797005982)
 # -1003069516237  # Р‘СѓРґРµ Р°РІС‚РѕРјР°С‚РёС‡РЅРѕ РІРёР·РЅР°С‡РµРЅРѕ
 
 # Bot token (РѕРїС†С–РѕРЅР°Р»СЊРЅРѕ)

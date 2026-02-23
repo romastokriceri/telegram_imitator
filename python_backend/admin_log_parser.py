@@ -704,7 +704,7 @@ class AdminLogParser:
 
                         for importer in importers:
                             user_id = importer.user_id
-                            user = importer.user or await self._load_user(user_id, {})
+                            user = getattr(importer, 'user', None) or await self._load_user(user_id, {})
                             join_dt = importer.date
                             if join_dt.tzinfo is None:
                                 join_dt = join_dt.replace(tzinfo=timezone.utc)
