@@ -103,7 +103,7 @@ celerybeat.pid
 
 # Environments
 .env
-.venv
+venv
 env/
 venv/
 ENV/
@@ -256,6 +256,7 @@ Thumbs.db
 # Documentation builds
 docs/_build/
 docs/build/
+tg_pr/
 
 # Cache directories
 .cache/
