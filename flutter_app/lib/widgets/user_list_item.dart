@@ -23,7 +23,7 @@ class UserListItem extends StatelessWidget {
       background: Container(
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: AppColors.accentRed.withOpacity(0.9),
+          color: AppColors.accentRed.withValues(alpha: 0.9),
           borderRadius: BorderRadius.circular(12),
         ),
         alignment: Alignment.centerRight,
@@ -34,11 +34,11 @@ class UserListItem extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.containerColor.withOpacity(0.92),
+          color: AppColors.containerColor.withValues(alpha: 0.92),
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.25),
+              color: Colors.black.withValues(alpha: 0.25),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -50,10 +50,10 @@ class UserListItem extends StatelessWidget {
               width: 34,
               height: 34,
               decoration: BoxDecoration(
-                color: AppColors.blue.withOpacity(0.18),
+                color: AppColors.blue.withValues(alpha: 0.18),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.blue.withOpacity(0.5),
+                  color: AppColors.blue.withValues(alpha: 0.5),
                 ),
               ),
               alignment: Alignment.center,
