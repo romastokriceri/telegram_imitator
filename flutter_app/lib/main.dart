@@ -12,6 +12,7 @@ import 'package:provider/provider.dart';
 import 'localization/app_strings.dart';
 import 'providers/users_provider.dart';
 import 'screens/recent_events_page.dart';
+import 'config/ui_flags.dart';
 
 // Battery icon based on Cupertino icons
 class BatteryIcon extends StatelessWidget {
@@ -757,10 +758,12 @@ class RealisticUserGenerator {
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await SystemChrome.setEnabledSystemUIMode(
-    SystemUiMode.manual,
-    overlays: [],
-  );
+  if (useSimulatedIOSChrome) {
+    await SystemChrome.setEnabledSystemUIMode(
+      SystemUiMode.manual,
+      overlays: [],
+    );
+  }
   runApp(const MyApp());
 }
 
@@ -1677,6 +1680,7 @@ class _TelegramStylePageState extends State<TelegramStylePage>
 
   @override
   Widget build(BuildContext context) {
+    final bool simulateChrome = useSimulatedIOSChrome;
     return Scaffold(
       backgroundColor: Color(0xFF000000),
       body: isLoading
@@ -1687,8 +1691,12 @@ class _TelegramStylePageState extends State<TelegramStylePage>
             )
           : Column(
               children: [
-                _buildStatusBar(),
-                _buildStickyHeader(),
+                if (simulateChrome) _buildStatusBar(),
+                SafeArea(
+                  top: !simulateChrome,
+                  bottom: false,
+                  child: _buildStickyHeader(),
+                ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: _loadData,
@@ -1708,18 +1716,19 @@ class _TelegramStylePageState extends State<TelegramStylePage>
                     ),
                   ),
                 ),
-                Center(
-                  child: Container(
-                    height: 3,
-                    width: (MediaQuery.of(context).size.width * 0.23)
-                        .clamp(80.0, 140.0),
-                    decoration: BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.circular(1.5),
+                if (simulateChrome)
+                  Center(
+                    child: Container(
+                      height: 3,
+                      width: (MediaQuery.of(context).size.width * 0.23)
+                          .clamp(80.0, 140.0),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(1.5),
+                      ),
+                      margin: EdgeInsets.only(bottom: 8),
                     ),
-                    margin: EdgeInsets.only(bottom: 8),
                   ),
-                ),
               ],
             ),
     );

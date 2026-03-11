@@ -61,6 +61,42 @@ flutter pub get
 flutter run
 ```
 
+## macOS Quick Start (Flutter UI)
+
+Use this when setting up on a new Mac to avoid Xcode/CLI tools issues.
+
+1. Install Xcode (App Store), then open it once to finish setup.
+2. Install Command Line Tools and accept the license:
+```bash
+xcode-select --install
+sudo xcodebuild -license accept
+```
+3. Ensure the correct Xcode path is selected (if you have multiple):
+```bash
+sudo xcode-select --switch /Applications/Xcode.app/Contents/Developer
+xcode-select -p
+```
+4. Verify Flutter can see Xcode:
+```bash
+flutter doctor
+```
+5. Run the macOS app:
+```bash
+cd flutter_app
+flutter pub get
+flutter run -d macos
+```
+
+Optional UI flags (useful on macOS):
+- Keep simulated iOS chrome (status bar/home indicator) on macOS:
+```bash
+flutter run -d macos --dart-define=FORCE_SIMULATED_IOS_CHROME=true
+```
+- Disable simulated iOS chrome everywhere:
+```bash
+flutter run -d macos --dart-define=SIMULATE_IOS_CHROME=false
+```
+
 ## Backend Features
 
 - Real-time new member tracking

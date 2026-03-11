@@ -6,6 +6,9 @@ import subprocess
 import time
 import signal
 import threading
+import shutil
+import json
+import urllib.request
 from pathlib import Path
 
 # Fix encoding issues on Windows
@@ -181,6 +184,8 @@ class ProcessManager:
         self.api_process = None
         self.flutter_process = None
         self.monitoring_process = None
+        self.ngrok_process = None
+        self.ngrok_url = None
         self.running = True
         
     def start_api(self):
@@ -286,6 +291,62 @@ class ProcessManager:
         except Exception as e:
             print(f"{Colors.RED}Monitoring error: {e}{Colors.ENDC}")
             return False
+
+    def _get_ngrok_public_url(self, timeout_seconds=10):
+        api_url = "http://127.0.0.1:4040/api/tunnels"
+        deadline = time.time() + timeout_seconds
+        while time.time() < deadline:
+            try:
+                with urllib.request.urlopen(api_url, timeout=2) as response:
+                    data = json.loads(response.read().decode("utf-8"))
+                for tunnel in data.get("tunnels", []):
+                    public_url = tunnel.get("public_url")
+                    proto = tunnel.get("proto")
+                    if public_url and proto in ("https", "http"):
+                        return public_url
+            except Exception:
+                pass
+            time.sleep(0.5)
+        return None
+
+    def start_ngrok(self, port=8000):
+        """Start ngrok tunnel for API"""
+        print(f"\n{Colors.YELLOW}Starting ngrok tunnel...{Colors.ENDC}")
+
+        if shutil.which("ngrok") is None:
+            print(f"{Colors.YELLOW}ngrok not found in PATH. Install ngrok or add it to PATH to enable tunnel.{Colors.ENDC}")
+            return False
+
+        try:
+            self.ngrok_process = subprocess.Popen(
+                [
+                    "ngrok",
+                    "http",
+                    f"--domain=lophophoral-billye-overhastily.ngrok-free.dev",
+                    str(port),
+                    "--log=stdout",
+                ]
+            )
+
+            time.sleep(1)
+            if self.ngrok_process.poll() is not None:
+                print(f"{Colors.RED}ngrok failed to start. Check ngrok configuration or auth token.{Colors.ENDC}")
+                return False
+
+            self.ngrok_url = self._get_ngrok_public_url()
+            if self.ngrok_url:
+                print(f"{Colors.GREEN}ngrok tunnel started{Colors.ENDC}")
+                print(f"{Colors.BLUE}Public URL: {self.ngrok_url}{Colors.ENDC}")
+            else:
+                print(f"{Colors.YELLOW}ngrok started, but public URL not found yet.{Colors.ENDC}")
+                print(f"{Colors.BLUE}Check ngrok status at: http://127.0.0.1:4040{Colors.ENDC}")
+            print(f"{Colors.YELLOW}ngrok output will appear below:{Colors.ENDC}")
+            print("-" * 50)
+
+            return True
+        except Exception as e:
+            print(f"{Colors.RED}ngrok start error: {e}{Colors.ENDC}")
+            return False
     
     def start_flutter(self):
         """Start Flutter app (.exe file)"""
@@ -350,6 +411,15 @@ class ProcessManager:
                 self.monitoring_process.kill()
                 print(f"{Colors.YELLOW}Monitoring force stopped{Colors.ENDC}")
 
+        if self.ngrok_process:
+            try:
+                self.ngrok_process.terminate()
+                self.ngrok_process.wait(timeout=5)
+                print(f"{Colors.GREEN}ngrok stopped{Colors.ENDC}")
+            except:
+                self.ngrok_process.kill()
+                print(f"{Colors.YELLOW}ngrok force stopped{Colors.ENDC}")
+
 def main():
     """Main function"""
     print_header()
@@ -389,6 +459,10 @@ def main():
         if not process_manager.start_api():
             return 1
 
+        # Start ngrok tunnel for API
+        if not process_manager.start_ngrok(port=8000):
+            print(f"{Colors.YELLOW}ngrok tunnel didn't start, API will remain local-only{Colors.ENDC}")
+
         # Start Telegram monitoring
         if not process_manager.start_monitoring():
             print(f"{Colors.YELLOW}Monitoring didn't start, API will continue without live Telegram sync{Colors.ENDC}")
@@ -404,6 +478,10 @@ def main():
         print(f"\n{Colors.GREEN}{Colors.BOLD}System started!{Colors.ENDC}")
         print(f"{Colors.BLUE}Available services:{Colors.ENDC}")
         print(f"  • API: http://127.0.0.1:8000/api/status")
+        if process_manager.ngrok_url:
+            print(f"  • ngrok: {process_manager.ngrok_url}")
+        elif process_manager.ngrok_process:
+            print(f"  • ngrok: running (check http://127.0.0.1:4040)")
         print(f"  • Telegram monitoring: {'running' if process_manager.monitoring_process else 'not running'}")
         print(f"  • Press Ctrl+C to stop system")
         if flutter_available:

@@ -4,6 +4,7 @@ import 'dart:async';
 
 import '../localization/app_strings.dart';
 import '../theme/app_colors.dart';
+import '../config/ui_flags.dart';
 
 class RecentActivityEvent {
   const RecentActivityEvent({
@@ -91,13 +92,18 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
     final grouped = _groupByDate(sorted, t);
     final dates = grouped.keys.toList();
     _syncDateHeaderKeys(dates);
+    final bool simulateChrome = useSimulatedIOSChrome;
 
     return Scaffold(
       backgroundColor: AppColors.black,
       body: Column(
         children: [
-          _buildStatusBar(),
-          _buildTopBar(context, t),
+          if (simulateChrome) _buildStatusBar(),
+          SafeArea(
+            top: !simulateChrome,
+            bottom: false,
+            child: _buildTopBar(context, t),
+          ),
           Expanded(
             child: Stack(
               children: [
