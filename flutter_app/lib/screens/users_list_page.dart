@@ -17,7 +17,7 @@ class UsersListPage extends StatelessWidget {
     return CupertinoPageScaffold(
       backgroundColor: AppColors.black,
       navigationBar: CupertinoNavigationBar(
-        backgroundColor: AppColors.darkGray.withValues(alpha: 0.92),
+        backgroundColor: AppColors.darkGray.withOpacity(0.92),
         border: const Border(
           bottom: BorderSide(color: AppColors.borderGray, width: 0.4),
         ),
@@ -50,7 +50,6 @@ class UsersListPage extends StatelessWidget {
             const SizedBox(width: 10),
             CupertinoButton(
               padding: EdgeInsets.zero,
-              minimumSize: const Size(20, 20),
               onPressed: () => _openEvents(context),
               child: const Icon(
                 CupertinoIcons.list_bullet,
@@ -111,7 +110,7 @@ class UsersListPage extends StatelessWidget {
       background: Container(
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         decoration: BoxDecoration(
-          color: AppColors.accentRed.withValues(alpha: 0.9),
+          color: AppColors.accentRed.withOpacity(0.9),
           borderRadius: BorderRadius.circular(12),
         ),
         alignment: Alignment.centerRight,
@@ -123,11 +122,11 @@ class UsersListPage extends StatelessWidget {
         margin: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         decoration: BoxDecoration(
-          color: AppColors.containerColor.withValues(alpha: 0.92),
+          color: AppColors.containerColor.withOpacity(0.92),
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.25),
+              color: Colors.black.withOpacity(0.25),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -139,10 +138,10 @@ class UsersListPage extends StatelessWidget {
               width: 34,
               height: 34,
               decoration: BoxDecoration(
-                color: AppColors.blue.withValues(alpha: 0.18),
+                color: AppColors.blue.withOpacity(0.18),
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.blue.withValues(alpha: 0.5),
+                  color: AppColors.blue.withOpacity(0.5),
                 ),
               ),
               alignment: Alignment.center,
@@ -177,7 +176,7 @@ class UsersListPage extends StatelessWidget {
                     padding:
                         const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
                     decoration: BoxDecoration(
-                      color: AppColors.black.withValues(alpha: 0.22),
+                      color: AppColors.black.withOpacity(0.22),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: Text(
@@ -239,13 +238,13 @@ class UsersListPage extends StatelessWidget {
       child: Container(
         height: 62,
         decoration: BoxDecoration(
-          color: AppColors.darkGray.withValues(alpha: 0.97),
+          color: AppColors.darkGray.withOpacity(0.97),
           border: const Border(
             top: BorderSide(color: AppColors.borderGray, width: 0.3),
           ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
+              color: Colors.black.withOpacity(0.35),
               blurRadius: 10,
               offset: const Offset(0, -2),
             ),

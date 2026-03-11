@@ -18,12 +18,12 @@ class BubblePainter extends CustomPainter {
     )..layout(maxWidth: size.width);
 
     final fillPaint = Paint()
-      ..color = AppColors.containerColor.withValues(alpha: 0.92)
+      ..color = AppColors.containerColor.withOpacity(0.92)
       ..style = PaintingStyle.fill;
 
     final borderPaint = Paint()
       ..color = (isPositive ? AppColors.accentGreen : AppColors.accentRed)
-          .withValues(alpha: 0.28)
+          .withOpacity(0.28)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
 
@@ -46,7 +46,7 @@ class BubblePainter extends CustomPainter {
       );
 
       final shadowPaint = Paint()
-        ..color = Colors.black.withValues(alpha: 0.25)
+        ..color = Colors.black.withOpacity(0.25)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4);
 
       canvas.drawRRect(rect.shift(const Offset(0, 1)), shadowPaint);
