@@ -321,7 +321,7 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
       height: 50,
       width: double.infinity,
       decoration: BoxDecoration(
-        color: AppColors.darkGray.withValues(alpha: 0.92),
+        color: AppColors.darkGray.withOpacity(0.92),
         border: const Border(
           bottom: BorderSide(color: AppColors.borderGray, width: 0.4),
         ),
@@ -331,7 +331,6 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
         children: [
           CupertinoButton(
             padding: EdgeInsets.zero,
-            minimumSize: const Size(72, 20),
             onPressed: () => Navigator.of(context).pop(),
             child: const Row(
               mainAxisSize: MainAxisSize.min,
@@ -373,7 +372,6 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
             padding: const EdgeInsets.only(right: 2),
             child: CupertinoButton(
               padding: EdgeInsets.zero,
-              minimumSize: const Size(28, 28),
               onPressed: () {},
               child: const Icon(
                 CupertinoIcons.search,
@@ -431,7 +429,7 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
           decoration: BoxDecoration(
-            color: AppColors.containerColor.withValues(alpha: 0.85),
+            color: AppColors.containerColor.withOpacity(0.85),
             borderRadius: BorderRadius.circular(10),
           ),
           child: Text(
@@ -453,7 +451,7 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
         decoration: BoxDecoration(
-          color: AppColors.containerColor.withValues(alpha: 0.88),
+          color: AppColors.containerColor.withOpacity(0.88),
           borderRadius: BorderRadius.circular(10),
         ),
         child: Text(
@@ -574,7 +572,7 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
     return Container(
       height: 80,
       decoration: BoxDecoration(
-        color: AppColors.darkGray.withValues(alpha: 0.99),
+        color: AppColors.darkGray.withOpacity(0.99),
         border: const Border(
           top: BorderSide(color: AppColors.borderGray, width: 0.3),
         ),
@@ -672,7 +670,7 @@ class _BubblePainter extends CustomPainter {
     )..layout(maxWidth: maxWidth);
 
     final fillPaint = Paint()
-      ..color = AppColors.containerColor.withValues(alpha: 0.88)
+      ..color = AppColors.containerColor.withOpacity(0.88)
       ..style = PaintingStyle.fill;
 
     final lineMetrics = textPainter.computeLineMetrics();

@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 const bool kSimulateIOSChrome =
-    bool.fromEnvironment('SIMULATE_IOS_CHROME', defaultValue: true);
+    bool.fromEnvironment('SIMULATE_IOS_CHROME', defaultValue: false);
 
 const bool kForceSimulatedIOSChrome =
     bool.fromEnvironment('FORCE_SIMULATED_IOS_CHROME', defaultValue: false);
