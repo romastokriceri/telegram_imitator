@@ -1700,11 +1700,7 @@ class _TelegramStylePageState extends State<TelegramStylePage>
           : Column(
               children: [
                 if (simulateChrome) _buildStatusBar(),
-                SafeArea(
-                  top: !simulateChrome,
-                  bottom: false,
-                  child: _buildStickyHeader(),
-                ),
+                _buildStickyHeader(simulateChrome),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: _loadData,
@@ -1814,20 +1810,23 @@ class _TelegramStylePageState extends State<TelegramStylePage>
     );
   }
 
-  Widget _buildStickyHeader() {
+  Widget _buildStickyHeader(bool simulateChrome) {
+    final topInset = simulateChrome ? 0.0 : MediaQuery.of(context).padding.top;
     return Container(
       decoration: BoxDecoration(
         color: Color(0xFF1C1C1E),
-        borderRadius: BorderRadius.only(
-          topLeft: Radius.circular(12),
-          topRight: Radius.circular(12),
-        ),
+        borderRadius: simulateChrome
+            ? BorderRadius.only(
+                topLeft: Radius.circular(12),
+                topRight: Radius.circular(12),
+              )
+            : BorderRadius.zero,
       ),
       child: Container(
         padding: EdgeInsets.only(
           left: 16,
           right: 16,
-          top: 10,
+          top: topInset + 10,
           bottom: 10,
         ),
         child: Row(

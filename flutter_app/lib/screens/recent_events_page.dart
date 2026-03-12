@@ -99,11 +99,7 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
       body: Column(
         children: [
           if (simulateChrome) _buildStatusBar(),
-          SafeArea(
-            top: !simulateChrome,
-            bottom: false,
-            child: _buildTopBar(context, t),
-          ),
+          _buildTopBar(context, t, simulateChrome),
           Expanded(
             child: Stack(
               children: [
@@ -316,9 +312,10 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
     );
   }
 
-  Widget _buildTopBar(BuildContext context, AppStrings t) {
+  Widget _buildTopBar(BuildContext context, AppStrings t, bool simulateChrome) {
+    final topInset = simulateChrome ? 0.0 : MediaQuery.of(context).padding.top;
     return Container(
-      height: 50,
+      height: 50 + topInset,
       width: double.infinity,
       decoration: BoxDecoration(
         color: AppColors.darkGray.withOpacity(0.92),
@@ -326,7 +323,7 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
           bottom: BorderSide(color: AppColors.borderGray, width: 0.4),
         ),
       ),
-      padding: const EdgeInsets.symmetric(horizontal: 8),
+      padding: EdgeInsets.only(top: topInset, left: 8, right: 8),
       child: Row(
         children: [
           CupertinoButton(
