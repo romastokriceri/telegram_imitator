@@ -763,6 +763,14 @@ Future<void> main() async {
       SystemUiMode.manual,
       overlays: [],
     );
+  } else {
+    await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
+    await SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        statusBarBrightness: Brightness.dark,
+        statusBarIconBrightness: Brightness.light,
+      ),
+    );
   }
   runApp(const MyApp());
 }
