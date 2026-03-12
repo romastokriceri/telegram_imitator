@@ -553,17 +553,25 @@ class _RecentActivitiesPageState extends State<RecentActivitiesPage> {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 3, horizontal: 34),
       child: LayoutBuilder(
-        builder: (context, constraints) => CustomPaint(
-          painter: _BubblePainter(textSpan, constraints.maxWidth - 20),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-            child: RichText(
-              softWrap: true,
-              textAlign: TextAlign.center,
-              text: textSpan,
+        builder: (context, constraints) {
+          const bubblePadding =
+              EdgeInsets.symmetric(horizontal: 10, vertical: 8);
+          return CustomPaint(
+            painter: _BubblePainter(
+              textSpan,
+              constraints.maxWidth - bubblePadding.horizontal,
+              bubblePadding,
             ),
-          ),
-        ),
+            child: Padding(
+              padding: bubblePadding,
+              child: RichText(
+                softWrap: true,
+                textAlign: TextAlign.center,
+                text: textSpan,
+              ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -655,10 +663,11 @@ class _SignalBars extends StatelessWidget {
 }
 
 class _BubblePainter extends CustomPainter {
-  const _BubblePainter(this.textSpan, this.maxWidth);
+  const _BubblePainter(this.textSpan, this.maxWidth, this.padding);
 
   final TextSpan textSpan;
   final double maxWidth;
+  final EdgeInsets padding;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -683,8 +692,8 @@ class _BubblePainter extends CustomPainter {
 
       final rect = RRect.fromRectAndRadius(
         Rect.fromLTWH(
-          dx - 6,
-          line.baseline - line.ascent - 3,
+          padding.left + dx - 6,
+          padding.top + line.baseline - line.ascent - 3,
           line.width + 12,
           line.height + 6,
         ),
