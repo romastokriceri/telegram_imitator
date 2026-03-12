@@ -688,7 +688,7 @@ class _BubblePainter extends CustomPainter {
     }
 
     for (final line in lineMetrics) {
-      final dx = (textPainter.width - line.width) / 2;
+      final dx = (maxWidth - line.width) / 2;
 
       final rect = RRect.fromRectAndRadius(
         Rect.fromLTWH(
