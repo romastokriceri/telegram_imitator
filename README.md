@@ -153,3 +153,17 @@ python admin_log_parser.py full --channel -1001234567890 --hours 72
 - Use channel IDs in `-100...` format for channels/supergroups.
 - Your account must have admin rights for Admin Log and invite-related operations.
 - Session files, logs, browser profiles, and generated avatars are runtime artifacts and should not be treated as core source files.
+
+## Доступні команди
+
+| Команда        | Що робить                                              |
+|----------------|--------------------------------------------------------|
+| `make setup`   | Повне налаштування на новому Mac                       |
+| `make run`     | Автоматично знаходить симулятор і запускає             |
+| `make fix`     | Всі фікси сумісності Flutter 3.10                      |
+| `make check`   | Діагностика типових проблем                            |
+| `make pull-run`| `git pull` + `fix` + `run`                             |
+| `make sim-list`| Список симуляторів                                     |
+
+`make run` сам знаходить активний симулятор — якщо є **Booted**, бере його, інакше шукає **iPhone 14 Pro Max**.  
+API URL підхоплює з `.env` або падає на дефолтний `192.168.2.108`.
