@@ -140,6 +140,8 @@ flutter_*.iml
 *.swp
 *.swo
 *~
+!flutter_app/lib/
+!flutter_app/lib/**
 
 # Android
 android/app/build/

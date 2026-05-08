@@ -49,9 +49,7 @@ python run.py
 
 Alternative (backend only):
 ```bash
-cd python_backend
-python flask_api.py
-python telegram_userbot.py
+start_backend.bat
 ```
 
 ### 5. Run Flutter app (optional)
@@ -60,6 +58,41 @@ cd flutter_app
 flutter pub get
 flutter run
 ```
+
+## PC Backend + Mac/Android Frontend
+
+Use this flow when the backend stays on your Windows PC and the frontend runs on a Mac simulator or an Android phone.
+
+1. Start the backend on the PC:
+```bat
+start_backend.bat
+```
+This runs the backend in backend-only mode, binds Flask to `0.0.0.0`, and prints a LAN API URL such as `http://192.168.x.x:8000/api/status`.
+
+2. Create a local frontend env file on the machine that runs Flutter:
+```bash
+cd flutter_app
+cp .env.example .env
+```
+Then replace the sample IP in `flutter_app/.env` with the LAN IP printed by the backend launcher.
+
+3. Run the frontend on the Mac simulator, macOS app, or another Flutter device:
+```bash
+cd flutter_app
+flutter devices
+dart run tool/run_frontend.dart --device <device-id>
+```
+
+4. Run the frontend on an Android phone:
+```bash
+cd flutter_app
+flutter devices
+dart run tool/run_frontend.dart --device <android-device-id>
+```
+
+Notes:
+- If you run Android Emulator on the same machine as the backend, the app now falls back to `10.0.2.2` automatically, so no extra API flag is required.
+- For physical phones and remote Macs, keep using `flutter_app/.env` or pass `--api-base-url` / `--api-host` to `tool/run_frontend.dart`.
 
 ## macOS Quick Start (Flutter UI)
 

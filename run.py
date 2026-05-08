@@ -8,6 +8,7 @@ import signal
 import threading
 import shutil
 import json
+import socket
 import urllib.request
 from pathlib import Path
 
@@ -24,13 +25,33 @@ class Colors:
     ENDC = '\033[0m'
     BOLD = '\033[1m'
 
+
+def env_bool(name, default=False):
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in ('1', 'true', 'yes', 'on')
+
+
+def get_local_ip():
+    """Best-effort LAN IP detection for cross-device Flutter runs."""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+        try:
+            sock.connect(("8.8.8.8", 80))
+            return sock.getsockname()[0]
+        finally:
+            sock.close()
+    except OSError:
+        return None
+
 def print_header():
     """Print header"""
     print(f"\n{Colors.BLUE}{Colors.BOLD}Telegram Channel Analytics System{Colors.ENDC}")
     print(f"{Colors.BLUE}{'='*50}{Colors.ENDC}")
     print(f"{Colors.GREEN}Auto-start Flutter app and Python API{Colors.ENDC}\n")
 
-def check_requirements():
+def check_requirements(need_flutter=True):
     """Check system requirements"""
     print(f"{Colors.YELLOW}Checking system requirements...{Colors.ENDC}")
     
@@ -49,40 +70,44 @@ def check_requirements():
     current_dir = Path.cwd()
     print(f"Current directory: {current_dir}")
     
-    # Check for existing .exe file
-    exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'flutter_application_1.exe'
-    
     flutter_available = False
-    if exe_path.exists():
-        print(f"{Colors.GREEN}Flutter .exe file found{Colors.ENDC}")
-        flutter_available = True
-    else:
-        # Check Flutter for building
-        try:
-            result = subprocess.run(['flutter', '--version'], 
-                                  capture_output=True, text=True, timeout=10)
-            if result.returncode == 0:
-                flutter_version = result.stdout.split('\n')[0]
-                print(f"{Colors.GREEN}{flutter_version}{Colors.ENDC}")
-                print(f"{Colors.YELLOW}.exe file not found, will be created automatically{Colors.ENDC}")
-                flutter_available = True
-            else:
-                print(f"{Colors.YELLOW}Flutter app not ready{Colors.ENDC}")
-                print(f"{Colors.BLUE}To create .exe file run:{Colors.ENDC}")
-                print(f"   cd flutter_app && flutter build windows")
+    if need_flutter:
+        exe_path = current_dir / 'flutter_app' / 'build' / 'windows' / 'x64' / 'runner' / 'Release' / 'flutter_application_1.exe'
+
+        if exe_path.exists():
+            print(f"{Colors.GREEN}Flutter .exe file found{Colors.ENDC}")
+            flutter_available = True
+        else:
+            # Check Flutter for building
+            try:
+                result = subprocess.run(['flutter', '--version'],
+                                      capture_output=True, text=True, timeout=10)
+                if result.returncode == 0:
+                    flutter_version = result.stdout.split('\n')[0]
+                    print(f"{Colors.GREEN}{flutter_version}{Colors.ENDC}")
+                    print(f"{Colors.YELLOW}.exe file not found, will be created automatically{Colors.ENDC}")
+                    flutter_available = True
+                else:
+                    print(f"{Colors.YELLOW}Flutter app not ready{Colors.ENDC}")
+                    print(f"{Colors.BLUE}To create .exe file run:{Colors.ENDC}")
+                    print(f"   cd flutter_app && flutter build windows")
+                    flutter_available = False
+            except FileNotFoundError:
+                print(f"{Colors.YELLOW}Flutter not installed{Colors.ENDC}")
+                print(f"{Colors.BLUE}To create .exe file:{Colors.ENDC}")
+                print(f"   1. Install Flutter: https://flutter.dev/docs/get-started/install")
+                print(f"   2. Run: cd flutter_app && flutter build windows")
                 flutter_available = False
-        except FileNotFoundError:
-            print(f"{Colors.YELLOW}Flutter not installed{Colors.ENDC}")
-            print(f"{Colors.BLUE}To create .exe file:{Colors.ENDC}")
-            print(f"   1. Install Flutter: https://flutter.dev/docs/get-started/install")
-            print(f"   2. Run: cd flutter_app && flutter build windows")
-            flutter_available = False
-        except Exception as e:
-            print(f"{Colors.YELLOW}Flutter check error: {e}{Colors.ENDC}")
-            flutter_available = False
+            except Exception as e:
+                print(f"{Colors.YELLOW}Flutter check error: {e}{Colors.ENDC}")
+                flutter_available = False
+    else:
+        print(f"{Colors.BLUE}Backend-only mode: Flutter desktop launch skipped{Colors.ENDC}")
     
     # Check project structure
-    required_dirs = ['python_backend', 'flutter_app']
+    required_dirs = ['python_backend']
+    if need_flutter:
+        required_dirs.append('flutter_app')
     
     for dir_name in required_dirs:
         dir_path = current_dir / dir_name
@@ -186,6 +211,7 @@ class ProcessManager:
         self.monitoring_process = None
         self.ngrok_process = None
         self.ngrok_url = None
+        self.api_urls = []
         self.running = True
         
     def start_api(self):
@@ -210,6 +236,8 @@ class ProcessManager:
             env = os.environ.copy()
             env['PYTHONIOENCODING'] = 'utf-8'
             env['PYTHONLEGACYWINDOWSSTDIO'] = '1'
+            api_host = env.get('FLASK_HOST', '127.0.0.1')
+            api_port = env.get('FLASK_PORT', '8000')
             
             # Запуск з real-time виводом в консоль (БЕЗ subprocess.PIPE!)
             self.api_process = subprocess.Popen(
@@ -222,8 +250,15 @@ class ProcessManager:
             time.sleep(2)
             
             if self.api_process.poll() is None:
+                self.api_urls = [f"http://127.0.0.1:{api_port}/api/status"]
+                if api_host == '0.0.0.0':
+                    local_ip = get_local_ip()
+                    if local_ip:
+                        self.api_urls.append(f"http://{local_ip}:{api_port}/api/status")
                 print(f"{Colors.GREEN}API server started (PID: {self.api_process.pid}){Colors.ENDC}")
-                print(f"{Colors.BLUE}API available at: http://127.0.0.1:8000{Colors.ENDC}")
+                print(f"{Colors.BLUE}API available at: http://127.0.0.1:{api_port}{Colors.ENDC}")
+                if len(self.api_urls) > 1:
+                    print(f"{Colors.BLUE}LAN API URL: {self.api_urls[1].replace('/api/status', '/api')}{Colors.ENDC}")
                 print(f"{Colors.YELLOW}Flask output will appear below:{Colors.ENDC}")
                 print("-" * 50)
                 return True
@@ -423,9 +458,11 @@ class ProcessManager:
 def main():
     """Main function"""
     print_header()
+    backend_only = '--backend-only' in sys.argv or env_bool('RUN_BACKEND_ONLY')
+    enable_ngrok = env_bool('ENABLE_NGROK', not backend_only)
     
     # Check system requirements
-    requirements_ok, flutter_available = check_requirements()
+    requirements_ok, flutter_available = check_requirements(need_flutter=not backend_only)
     if not requirements_ok:
         print(f"\n{Colors.RED}System requirements not met. Fix errors and try again.{Colors.ENDC}")
         return 1
@@ -436,7 +473,7 @@ def main():
         return 1
     
     # Prepare Flutter app (only if Flutter available)
-    if flutter_available:
+    if flutter_available and not backend_only:
         if not install_flutter_deps():
             print(f"\n{Colors.YELLOW}Failed to prepare Flutter app{Colors.ENDC}")
             print(f"{Colors.BLUE}API server will still be started{Colors.ENDC}")
@@ -460,17 +497,22 @@ def main():
             return 1
 
         # Start ngrok tunnel for API
-        if not process_manager.start_ngrok(port=8000):
-            print(f"{Colors.YELLOW}ngrok tunnel didn't start, API will remain local-only{Colors.ENDC}")
+        if enable_ngrok:
+            if not process_manager.start_ngrok(port=8000):
+                print(f"{Colors.YELLOW}ngrok tunnel didn't start, API will remain local-only{Colors.ENDC}")
+        else:
+            print(f"{Colors.BLUE}ngrok skipped{Colors.ENDC}")
 
         # Start Telegram monitoring
         if not process_manager.start_monitoring():
             print(f"{Colors.YELLOW}Monitoring didn't start, API will continue without live Telegram sync{Colors.ENDC}")
         
         # Start Flutter (if available)
-        if flutter_available:
+        if flutter_available and not backend_only:
             if not process_manager.start_flutter():
                 print(f"{Colors.YELLOW}Flutter didn't start, but API is running{Colors.ENDC}")
+        elif backend_only:
+            print(f"\n{Colors.BLUE}Backend-only mode enabled. Flutter desktop app was not started.{Colors.ENDC}")
         else:
             print(f"\n{Colors.BLUE}Flutter app unavailable. Only API server started.{Colors.ENDC}")
             print(f"{Colors.BLUE}To use UI create .exe file: cd flutter_app && flutter build windows{Colors.ENDC}")

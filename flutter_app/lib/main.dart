@@ -9,6 +9,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:provider/provider.dart';
 
+import 'config/api_config.dart';
 import 'localization/app_strings.dart';
 import 'providers/users_provider.dart';
 import 'screens/recent_events_page.dart';
@@ -318,15 +319,7 @@ class User {
 }
 
 class TelegramApiService {
-  static const String _defaultBaseUrl =
-      'https://lophophoral-billye-overhastily.ngrok-free.dev/api';
-  static const String _baseUrlFromEnv = String.fromEnvironment(
-    'API_BASE_URL',
-    defaultValue: _defaultBaseUrl,
-  );
-  static String get baseUrl => _baseUrlFromEnv.endsWith('/')
-      ? _baseUrlFromEnv.substring(0, _baseUrlFromEnv.length - 1)
-      : _baseUrlFromEnv;
+  static String get baseUrl => ApiConfig.baseUrl;
 
   static const Map<String, String> _headers = {
     'Content-Type': 'application/json',
@@ -533,8 +526,7 @@ class TelegramApiService {
   }
 
   static String getAvatarUrl(String? avatarPath) {
-    if (avatarPath == null || avatarPath.isEmpty) return '';
-    return '$baseUrl/avatars/$avatarPath';
+    return ApiConfig.avatarUrl(avatarPath);
   }
 }
 
@@ -765,7 +757,7 @@ Future<void> main() async {
     );
   } else {
     await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
-    await SystemChrome.setSystemUIOverlayStyle(
+    SystemChrome.setSystemUIOverlayStyle(
       const SystemUiOverlayStyle(
         statusBarBrightness: Brightness.dark,
         statusBarIconBrightness: Brightness.light,
