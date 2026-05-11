@@ -2,6 +2,7 @@ import argparse
 import asyncio
 import os
 import sqlite3
+import sys
 from collections import OrderedDict
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
@@ -16,8 +17,26 @@ from telethon.tl.functions.messages import (
 from telethon.tl.types import Channel, ChannelParticipantsAdmins, InputUserEmpty
 from telethon.utils import get_display_name, get_input_user, get_peer_id
 
-from config import API_HASH, API_ID, DATABASE_PATH, PHONE
+from config import API_HASH, API_ID, AVATARS_PATH, DATABASE_PATH, PHONE
 from database_migration import migrate_database
+
+
+def _configure_console_output() -> None:
+    """Prevent Windows console encoding crashes on emoji or uncommon glyphs."""
+    for stream_name in ("stdout", "stderr"):
+        stream = getattr(sys, stream_name, None)
+        reconfigure = getattr(stream, "reconfigure", None)
+        if callable(reconfigure):
+            try:
+                reconfigure(encoding="utf-8", errors="replace")
+            except Exception:
+                try:
+                    reconfigure(errors="replace")
+                except Exception:
+                    pass
+
+
+_configure_console_output()
 
 
 def _iso_utc(dt: datetime) -> str:
@@ -49,7 +68,7 @@ class LRUCache(OrderedDict):
 
 
 class AdminLogParser:
-    def __init__(self, avatar_dir: str = "static/avatars") -> None:
+    def __init__(self, avatar_dir: str = AVATARS_PATH) -> None:
         self.client = TelegramClient("session", API_ID, API_HASH)
         self._user_cache: LRUCache = LRUCache(maxsize=1000)
         self.avatar_dir = avatar_dir
@@ -249,7 +268,11 @@ class AdminLogParser:
         payload = {k: v for k, v in base_payload.items() if k in columns}
 
         if existing:
+            # При UPDATE зберігаємо created_date але оновлюємо usage_count
             payload.pop("created_date", None)
+            # usage_count=0 може означати "не відомо" — оновлюємо тільки якщо > 0
+            if payload.get("usage_count", 0) == 0:
+                payload.pop("usage_count", None)
             self._update_by_id(cursor, "invite_links", "link", link, payload)
         else:
             self._insert_or_replace(cursor, "invite_links", payload)
@@ -282,12 +305,15 @@ class AdminLogParser:
             "invite_link": user_payload.get("invite_link", ""),
             "is_admin": int(bool(user_payload.get("is_admin", 0))),
             "channel_id": user_payload.get("channel_id"),
+            "emoji_status_id": user_payload.get("emoji_status_id"),
         }
         payload = {k: v for k, v in base_payload.items() if k in columns}
 
         if existing:
             payload.pop("join_date", None)
             payload.pop("user_id", None)
+            if not payload.get("avatar_path"):
+                payload.pop("avatar_path", None)
             if "invite_link" not in provided_fields:
                 payload.pop("invite_link", None)
             if "is_admin" not in provided_fields:
@@ -659,6 +685,17 @@ class AdminLogParser:
                 total_links += len(invites)
                 for invite in invites:
                     link = invite.link
+                    # Telegram іноді повертає обрізані посилання типу "https://t.me/+ZuCC4SnW..."
+                    # Такі посилання непридатні для GetChatInviteImportersRequest — пропускаємо
+                    if not link or "..." in link:
+                        print(f"  skipping truncated link: {link}")
+                        continue
+
+                    usage = getattr(invite, "usage", None)
+                    if usage is None:
+                        usage = getattr(invite, "participants_count", 0) or 0
+                    usage = usage or 0
+
                     self._upsert_invite_link(
                         cursor=cursor,
                         columns=links_cols,
@@ -666,7 +703,7 @@ class AdminLogParser:
                         channel_id=channel["id"],
                         creator_user_id=getattr(invite, "admin_id", me.id),
                         title=getattr(invite, "title", "") or "",
-                        usage_count=getattr(invite, "usage", 0) or 0,
+                        usage_count=usage,
                         usage_limit=getattr(invite, "usage_limit", 0) or 0,
                         created_date=_iso_utc(invite.date),
                         expire_date=_iso_utc(invite.expire_date) if getattr(invite, "expire_date", None) else None,
@@ -711,6 +748,13 @@ class AdminLogParser:
                             else:
                                 join_dt = join_dt.astimezone(timezone.utc)
 
+                            # Витягуємо emoji_status_id якщо є
+                            emoji_status_id = None
+                            if user:
+                                es = getattr(user, "emoji_status", None)
+                                if es:
+                                    emoji_status_id = getattr(es, "document_id", None)
+
                             payload = {
                                 "user_id": user_id,
                                 "username": getattr(user, "username", "") if user else "",
@@ -723,6 +767,7 @@ class AdminLogParser:
                                 "is_bot": int(bool(getattr(user, "bot", False))) if user else 0,
                                 "invite_link": link,
                                 "channel_id": channel["id"],
+                                "emoji_status_id": emoji_status_id,
                             }
                             self._upsert_user(cursor, users_cols, payload)
                             link_users += 1

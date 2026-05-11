@@ -28,8 +28,11 @@ CHANNEL_ID = _env_int('CHANNEL_ID', -1002797005982)
 # Bot token (РѕРїС†С–РѕРЅР°Р»СЊРЅРѕ)
 BOT_TOKEN = os.getenv('BOT_TOKEN', '')
 
+# Project paths
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
 # Database
-DATABASE_PATH = 'analytics.db'
+DATABASE_PATH = os.path.join(BASE_DIR, 'analytics.db')
 
 BOT_USER_ID = int(7676349613)
 # Flask API
@@ -39,7 +42,7 @@ FLASK_DEBUG = _env_bool('FLASK_DEBUG', False)
 FLASK_USE_RELOADER = _env_bool('FLASK_USE_RELOADER', False)
 
 # Static files
-AVATARS_PATH = 'static/avatars'
+AVATARS_PATH = os.path.join(BASE_DIR, 'static', 'avatars')
 
 
 CHANNELS_LIST = [

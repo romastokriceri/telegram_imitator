@@ -254,7 +254,8 @@ class TelegramUserbot:
                 # Update existing
                 cursor.execute('''
                     UPDATE users SET username = ?, first_name = ?, last_name = ?, 
-                                   avatar_path = ?, is_premium = ?, is_bot = ?, invite_link = ? 
+                                   avatar_path = COALESCE(NULLIF(?, ''), avatar_path),
+                                   is_premium = ?, is_bot = ?, invite_link = ? 
                     WHERE user_id = ?
                 ''', (user.username or '', user.first_name or '', user.last_name or '', 
                      avatar_path, getattr(user, 'premium', False), user.bot, invite_link, user.id))
@@ -359,7 +360,8 @@ class TelegramUserbot:
                         cursor.execute('''
                             UPDATE users 
                             SET username = ?, first_name = ?, last_name = ?, phone = ?,
-                                avatar_path = ?, last_seen = ?, is_premium = ?, is_bot = ?
+                                avatar_path = COALESCE(NULLIF(?, ''), avatar_path),
+                                last_seen = ?, is_premium = ?, is_bot = ?
                             WHERE user_id = ?
                         ''', (
                             member['username'], member['first_name'], member['last_name'], member['phone'],
