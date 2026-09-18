@@ -1,0 +1,41 @@
+---
+description: How the user reports imitator bugs and how the agent applies them without mixing data-plane and UI-plane work.
+alwaysApply: true
+---
+
+# Telegram imitator — how we work
+
+The user writes in Ukrainian. Product chrome is Russian by default, with English as a second locale. Default theme is Telegram dark.
+
+## Two tracks — never mix in one implementation pass
+
+- **data** — Telethon/Python server, avatars, members, invite links, gifts/GIF media, phone connectivity
+- **ui** — bubbles, sheets, context menus, animations, i18n, dark theme, iOS chrome
+
+If a message contains both tracks, implement **one track first** (the one named in `TRACK:`). Leave the other as a short leftover list, do not start it in the same pass.
+
+## Bug report format (user)
+
+Prefer this block. One screen per item. Screenshots or a video timestamp beat long prose.
+
+```
+TRACK: ui | data
+SCREEN: Channel profile | Edit | Invites | Link members | Recent actions | Other
+THEME: dark | light
+LANG: ru | en
+DEVICE: Windows chrome | iPhone
+BUG: what is wrong
+EXPECTED: what Telegram does
+REF: IMG_7152.MP4 0:12 | path/to/shot.png
+```
+
+Numbered lists are OK if every item has SCREEN + BUG. Do not rewrite the whole app because one bubble is wrong.
+
+## Agent rules
+
+- Real Telegram data never comes from Flutter. Flutter talks only to the local API (`API_BASE`). Avatars are HTTP URLs, never Telethon calls on device.
+- Service-message bubbles are **per-line capsules**, not one RRect around the whole paragraph. Desktop source: `msgServiceFont` 13px semibold, `msgServicePadding` ~12px horizontal / 3–4px vertical, radius ≈ half of (font height + vertical padding). iOS text bubbles: insets top/bottom ~6, left/right ~10–12, standalone corner 16, merged 8.
+- Gifts/animated stickers: TGS → Lottie, GIF/WebP → `Image`, WebM → video player. Loop. Precache. No UI-thread decode of a folder of GIFs on first frame.
+- Sheets: iOS-like translucent blur, not opaque Material. Long-press → context menu. Recent-action chip tap → slight scale-up.
+- Theme and locale live in one `AppSettings` (dark + `ru`/`en`). Do not hardcode Ukrainian chrome.
+- Apply fixes in the files that already exist. Do not scaffold a second UI kit.

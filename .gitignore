@@ -1,0 +1,29 @@
+# Secrets and local credentials
+.env
+flutter_app/.env
+python_backend/config.py
+python_backend/*.session
+python_backend/*.session-journal
+**/session.session
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Flutter / Dart
+flutter_app/build/
+flutter_app/.dart_tool/
+flutter_app/.flutter-plugins
+flutter_app/.flutter-plugins-dependencies
+flutter_app/.packages
+flutter_app/coverage/
+
+# IDE / OS
+.idea/
+.vscode/
+Thumbs.db
+.DS_Store
+*.log
