@@ -25,6 +25,20 @@ class TelegramColors extends ThemeExtension<TelegramColors> {
   static const Color headerRed = Color(0xFFC45C5E);
   static const Color starGold = Color(0xFFE6A817);
 
+  /// Vertical fill for iOS settings tint icons: same hue, slightly darker at the bottom.
+  static LinearGradient iconBadgeGradient(Color color) {
+    final hsl = HSLColor.fromColor(color);
+    final bottom = hsl
+        .withLightness((hsl.lightness - 0.12).clamp(0.0, 1.0))
+        .withSaturation((hsl.saturation + 0.06).clamp(0.0, 1.0))
+        .toColor();
+    return LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [color, bottom],
+    );
+  }
+
   final Color primaryText;
   final Color secondaryText;
   final Color tertiaryText;

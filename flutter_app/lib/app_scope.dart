@@ -62,6 +62,14 @@ class AppController extends ChangeNotifier {
     notifyListeners();
   }
 
+  final Map<String, String> postReactions = <String, String>{};
+
+  void setPostReaction(String postId, String emoji) {
+    if (postReactions[postId] == emoji) return;
+    postReactions[postId] = emoji;
+    notifyListeners();
+  }
+
   List<UserModel> membersForLink(InviteLinkModel link) {
     final cached = _linkMembers[_linkKey(link)];
     if (cached != null && cached.isNotEmpty) {

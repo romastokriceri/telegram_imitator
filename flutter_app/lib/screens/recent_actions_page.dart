@@ -252,15 +252,15 @@ class _ServiceBubbleState extends State<_ServiceBubble> {
 
   TextSpan _spanFor(ActivityEvent event, L10n l10n) {
     const base = TextStyle(
-      fontSize: 13,
-      height: 1.25,
+      fontSize: 11,
+      height: 1.15,
       color: Colors.white,
       fontWeight: FontWeight.w600,
       fontFamily: '.SF Pro Text',
     );
     const bold = TextStyle(
-      fontSize: 13,
-      height: 1.25,
+      fontSize: 11,
+      height: 1.15,
       color: Colors.white,
       fontWeight: FontWeight.w800,
       fontFamily: '.SF Pro Text',

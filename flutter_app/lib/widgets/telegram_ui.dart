@@ -188,7 +188,7 @@ class TelegramTintIcon extends StatelessWidget {
       width: 29,
       height: 29,
       decoration: BoxDecoration(
-        color: color,
+        gradient: TelegramColors.iconBadgeGradient(color),
         borderRadius: BorderRadius.circular(7),
       ),
       child: Icon(icon, color: Colors.white, size: 17),
@@ -913,30 +913,80 @@ class TelegramMenuAction {
   final bool destructive;
 }
 
+class TelegramReactionBar extends StatelessWidget {
+  const TelegramReactionBar({
+    super.key,
+    required this.onSelected,
+    this.emojis = const ['👍', '❤', '🔥', '🥰', '👏', '😁', '🎉', '🤔'],
+  });
+
+  final ValueChanged<String> onSelected;
+  final List<String> emojis;
+
+  @override
+  Widget build(BuildContext context) {
+    final colors = context.tg;
+    return Material(
+      color: Colors.transparent,
+      child: Container(
+        margin: const EdgeInsets.fromLTRB(16, 0, 16, 10),
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+        decoration: BoxDecoration(
+          color: colors.cellBackground,
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            for (final emoji in emojis)
+              GestureDetector(
+                onTap: () {
+                  Navigator.pop(context);
+                  onSelected(emoji);
+                },
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 2),
+                  child: Text(emoji, style: const TextStyle(fontSize: 26)),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
 Future<void> showTelegramContextMenu(
   BuildContext context, {
   required List<TelegramMenuAction> actions,
+  Widget? header,
 }) {
   final l10n = L10n.of(context);
   return showCupertinoModalPopup<void>(
     context: context,
     filter: ImageFilter.blur(sigmaX: 12, sigmaY: 12),
-    builder: (context) => CupertinoActionSheet(
-      actions: [
-        for (final action in actions)
-          CupertinoActionSheetAction(
-            isDestructiveAction: action.destructive,
-            onPressed: () {
-              Navigator.pop(context);
-              action.onTap();
-            },
-            child: Text(action.title),
+    builder: (context) => Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        if (header != null) header,
+        CupertinoActionSheet(
+          actions: [
+            for (final action in actions)
+              CupertinoActionSheetAction(
+                isDestructiveAction: action.destructive,
+                onPressed: () {
+                  Navigator.pop(context);
+                  action.onTap();
+                },
+                child: Text(action.title),
+              ),
+          ],
+          cancelButton: CupertinoActionSheetAction(
+            onPressed: () => Navigator.pop(context),
+            child: Text(l10n.cancel),
           ),
+        ),
       ],
-      cancelButton: CupertinoActionSheetAction(
-        onPressed: () => Navigator.pop(context),
-        child: Text(l10n.cancel),
-      ),
     ),
   );
 }

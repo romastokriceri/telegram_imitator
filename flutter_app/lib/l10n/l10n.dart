@@ -22,6 +22,8 @@ class L10n {
   String get settings => en ? 'Settings' : 'Настройки';
   String get copy => en ? 'Copy' : 'Копировать';
   String get share => en ? 'Share' : 'Поделиться';
+  String get forward => en ? 'Forward' : 'Переслать';
+  String get reply => en ? 'Reply' : 'Ответить';
   String get ok => 'OK';
   String get copied => en ? 'Link copied' : 'Ссылка скопирована';
   String get ready => en ? 'Done' : 'Готово';
@@ -43,7 +45,8 @@ class L10n {
   String get noMedia => en ? 'No media' : 'Нет медиа';
   String get noSaved => en ? 'No saved messages' : 'Нет избранного';
   String get noVoice => en ? 'No voice messages' : 'Нет голосовых';
-  String get setPhoto => en ? 'Set New Photo' : 'Выбрать фотографию';
+  String get setPhoto => en ? 'Change Photo' : 'Изменить фотографию';
+  String get editShort => en ? 'Ed.' : 'Изм.';
   String get channelType => en ? 'Channel type' : 'Тип канала';
   String get private => en ? 'Private' : 'Частный';
   String get inviteLinks => en ? 'Invite Links' : 'Пригласительные ссылки';
@@ -101,6 +104,9 @@ class L10n {
   String get lastSeenRecently => en ? 'last seen recently' : 'был(а) недавно';
   String subscriberCountLabel(String formatted) =>
       en ? '$formatted subscribers' : '$formatted подписчиков';
+  String get pinnedMessage => en ? 'Pinned Message' : 'Закреплённое сообщение';
+  String get leaveComment => en ? 'Leave a comment' : 'Оставить комментарий';
+  String get unmute => en ? 'Unmute' : 'Включить звук';
   String statsStub(String formatted, int links) => en
       ? '$formatted subscribers · $links invite links.'
       : '$formatted подписчиков · $links пригласительных ссылок.';

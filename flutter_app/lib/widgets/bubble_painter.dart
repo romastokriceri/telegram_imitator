@@ -32,10 +32,7 @@ class ServiceMessageChip extends StatelessWidget {
             child: ConstrainedBox(
               constraints: BoxConstraints(maxWidth: width),
               child: Padding(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 3.5,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 child: Text.rich(text, textAlign: TextAlign.center),
               ),
             ),
@@ -57,8 +54,8 @@ class _ServiceChipPainter extends CustomPainter {
   final Color color;
   final double maxWidth;
 
-  static const _padH = 12.0;
-  static const _padV = 3.5;
+  static const _padH = 8.0;
+  static const _padV = 2.0;
 
   @override
   void paint(Canvas canvas, Size size) {

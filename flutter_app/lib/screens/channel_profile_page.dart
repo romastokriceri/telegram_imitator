@@ -8,6 +8,7 @@ import '../l10n/l10n.dart';
 import '../models/channel_models.dart';
 import '../theme/telegram_theme.dart';
 import '../widgets/telegram_ui.dart';
+import 'channel_chat_page.dart';
 import 'edit_channel_page.dart';
 import 'members_page.dart';
 import 'stub_page.dart';
@@ -57,7 +58,10 @@ class _ChannelProfilePageState extends State<ChannelProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 8),
             child: Row(
               children: [
-                _roundNavButton(icon: CupertinoIcons.back, onTap: () {}),
+                _roundNavButton(
+                  icon: CupertinoIcons.back,
+                  onTap: () => _open(const ChannelChatPage()),
+                ),
                 const Spacer(),
                 _editButton(l10n),
               ],
@@ -109,7 +113,7 @@ class _ChannelProfilePageState extends State<ChannelProfilePage> {
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Row(
               children: [
-                _actionChip(CupertinoIcons.waveform, l10n.live),
+                _actionChip(CupertinoIcons.videocam_fill, l10n.live),
                 const SizedBox(width: 8),
                 _actionChip(CupertinoIcons.bell_slash_fill, l10n.sound),
                 const SizedBox(width: 8),
@@ -279,13 +283,29 @@ class _ChannelProfilePageState extends State<ChannelProfilePage> {
 
   Widget _tabContent(L10n l10n, TelegramColors colors) {
     if (_tab == 0) {
+      final store = AppScope.of(context);
+      final senderA = store.admins.isNotEmpty ? store.admins.first : null;
+      final senderB = store.admins.length > 1 ? store.admins[1] : senderA;
       return Align(
         alignment: Alignment.centerLeft,
         child: Wrap(
           spacing: 10,
+          runSpacing: 12,
           children: [
-            _giftCard(colors, const TelegramGiftSticker(size: 72), '🧸'),
-            _giftCard(colors, _duckSticker(), '🐥'),
+            _giftCard(
+              colors,
+              const TelegramGiftSticker(size: 72),
+              '🧸',
+              senderName: senderA?.name ?? channel.title,
+              senderUrl: senderA?.avatarUrl ?? channel.avatarUrl,
+            ),
+            _giftCard(
+              colors,
+              _duckSticker(),
+              '🐥',
+              senderName: senderB?.name ?? channel.title,
+              senderUrl: senderB?.avatarUrl ?? channel.avatarUrl,
+            ),
           ],
         ),
       );
@@ -318,23 +338,55 @@ class _ChannelProfilePageState extends State<ChannelProfilePage> {
     );
   }
 
-  Widget _giftCard(TelegramColors colors, Widget sticker, String emoji) {
-    return Container(
-      width: 118,
-      padding: const EdgeInsets.fromLTRB(10, 10, 10, 12),
-      decoration: BoxDecoration(
-        color: colors.cellBackground,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Column(
-        children: [
-          sticker,
-          const SizedBox(height: 4),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text(emoji, style: const TextStyle(fontSize: 13)),
-          ),
-        ],
+  Widget _giftCard(
+    TelegramColors colors,
+    Widget sticker,
+    String emoji, {
+    required String senderName,
+    required String senderUrl,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: SizedBox(
+        width: 118,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: [
+            Container(
+              width: 118,
+              padding: const EdgeInsets.fromLTRB(10, 14, 10, 12),
+              decoration: BoxDecoration(
+                color: colors.cellBackground,
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                children: [
+                  sticker,
+                  const SizedBox(height: 4),
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text(emoji, style: const TextStyle(fontSize: 13)),
+                  ),
+                ],
+              ),
+            ),
+            Positioned(
+              top: -10,
+              left: 8,
+              child: Container(
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Colors.white, width: 1.5),
+                ),
+                child: TelegramAvatar(
+                  size: 22,
+                  name: senderName,
+                  imageUrl: senderUrl,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -397,7 +449,7 @@ class _ChannelProfilePageState extends State<ChannelProfilePage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(icon, color: Colors.white, size: 20),
+            Icon(icon, color: Colors.white, size: 26),
             const SizedBox(height: 4),
             Text(
               label,

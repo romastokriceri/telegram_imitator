@@ -57,14 +57,46 @@ class EditChannelPage extends StatelessWidget {
         children: [
           const SizedBox(height: 4),
           Center(
-            child: ClipOval(
-              child: Image.asset(
-                'assets/channel_avatar.png',
-                width: 92,
-                height: 92,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) =>
-                    TelegramAvatar(size: 92, name: channel.title),
+            child: SizedBox(
+              width: 92,
+              height: 92,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  ClipOval(
+                    child: Image.asset(
+                      'assets/channel_avatar.png',
+                      width: 92,
+                      height: 92,
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) =>
+                          TelegramAvatar(size: 92, name: channel.title),
+                    ),
+                  ),
+                  Positioned(
+                    right: -2,
+                    bottom: -2,
+                    child: Container(
+                      padding: const EdgeInsets.fromLTRB(6, 2, 6, 3),
+                      decoration: BoxDecoration(
+                        color: TelegramColors.iosBlue,
+                        borderRadius: BorderRadius.circular(8),
+                        border: Border.all(
+                          color: colors.groupedBackground,
+                          width: 2,
+                        ),
+                      ),
+                      child: Text(
+                        l10n.editShort,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 11,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ),
           ),
